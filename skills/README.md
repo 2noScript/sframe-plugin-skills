@@ -4,6 +4,8 @@ Use [sframe-story](sframe-story/SKILL.md) to develop a story, approve the visual
 
 Keep the `skills/` directory structure when sharing these skills so they can load their workflows and references.
 
+SFrame Desktop uses the independently released `sframe.skills` plugin for skill updates. The in-repo tree is the authoring source; copy it into the independent `plugins/sframe-plugin-skills/skills/` checkout, bump that plugin's version, and publish its GitHub Release. Desktop does not need rebuilding for a new skill release. A project keeps its exact pinned version until `sframe skills update` is run. The fixed starter pack in `crates/core/bootstrap-skills/` is only for initial offline use.
+
 ## Creative deliverables in SFrame
 
 When a user asks an SFrame skill to create or rebuild a finished film, scene, animation, or visual sequence for a project, deliver an editable **Comp Clip**. A complete film can use one Comp with internal shots, assets, and timed media. Use separate Comp Clips when the user needs their own Timeline placements. Storyboards, character sheets, footage, and audio can support the Comp. See the [Comp deliverable contract](sframe-comp/references/comp-clips.md#comp-deliverables-from-creative-skills).
