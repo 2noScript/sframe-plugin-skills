@@ -2,7 +2,7 @@
 
 ## Show what the audience will see
 
-Pull the principal figures, recurring story props and representative sets from the script. Show a draft image or still of the proposed treatment when possible. Use the medium requested by the user. Apply the [Papercraft production guide](../../sframe-comp/references/papercraft.md) when the story calls for cut paper, using its guidance on silhouette, paper layers and hinges. If the user supplies references, show how the treatment will appear with those references in the actual framing.
+Pull the principal figures, recurring story props and representative sets from the script. Show a draft image or still of the proposed treatment when possible. Use the medium requested by the user. Resolve the system `comp` skill with `sframe skills path comp --json` and apply its `references/papercraft.md` when the story calls for cut paper, using its guidance on silhouette, paper layers and hinges. If the user supplies references, show how the treatment will appear with those references in the actual framing.
 
 | Design | What to show and record |
 | --- | --- |
@@ -34,8 +34,8 @@ Keep the character definitions and any referenced art in the Comp package. The C
 | Renderer | How to build and pose a character |
 | --- | --- |
 | HTML and CSS | Assemble layered elements for the body, head, limbs and any moving facial features. Use CSS for appearance, layer order and joint origins. JavaScript sets pose and placement through styles or CSS custom properties. |
-| Canvas 2D or Three.js | Mount the canvas in the HTML stage. In JavaScript, assemble the paper shapes, cutouts or meshes with joints at their attachment points. Sample poses and draw the result for the requested frame. [Papercraft mechanisms](../../sframe-comp/references/papercraft.md#build-the-joints) |
+| Canvas 2D or Three.js | Mount the canvas in the HTML stage. In JavaScript, assemble the paper shapes, cutouts or meshes with joints at their attachment points. Sample poses and draw the result for the requested frame. Read the resolved system Comp skill's `references/papercraft.md` for joint mechanisms. |
 
 Author the parts and joints the script needs, such as a wrist that holds a bowl or a head that turns to look at another character. Use drawn or generated art as reference, texture or separate cutout parts. Implement the character's actions in code. A flattened image or a prerecorded video of the character does not satisfy this requirement on its own.
 
-In `renderFrame({ timeTicks, params })`, resolve the current shot, then set each character's pose, expression, visibility and prop contact from the requested source tick and the shot cues. Verify the opening pose, the moment of contact and the final pose. Seek back to the first tick and confirm it restores the same state. [Comp source clock](../../sframe-comp/references/comp-clips.md#use-one-source-clock)
+In `renderFrame({ timeTicks, params })`, resolve the current shot, then set each character's pose, expression, visibility and prop contact from the requested source tick and the shot cues. Verify the opening pose, the moment of contact and the final pose. Seek back to the first tick and confirm it restores the same state. Read the resolved system Comp skill's `references/comp-clips.md` for the source clock.

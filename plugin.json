@@ -3,7 +3,7 @@
   "id": "sframe.filmmaking",
   "name": "SFrame Filmmaking Skills",
   "description": "Optional story planning, reference-video reconstruction, and Remotion migration workflows.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "skills_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-skills",

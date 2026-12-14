@@ -17,5 +17,5 @@ Codex's own plugin installation is separate from SFrame's Plugin Manager.
 Package locally from the SFrame workspace:
 
 ```sh
-cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-1.0.0.zip
+cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-1.0.1.zip
 ```
