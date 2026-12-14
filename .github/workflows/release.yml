@@ -1,0 +1,27 @@
+name: Release skills pack
+
+on:
+  push:
+    branches: [main]
+    paths: [plugin.json]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skills-pack-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Validate and publish
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/release.sh
