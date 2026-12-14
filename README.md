@@ -1,23 +1,21 @@
-# SFrame Agent Skills
+# SFrame Filmmaking Skills
 
-This repository is the independently versioned `sframe.skills` plugin. It contains
-the end-user agent skills under `skills/`. Changes to a published skill require a
-new `plugin.json` version and GitHub Release; they do not require a new Desktop
-binary.
+This repository is an independently versioned third-party `skills_pack` plugin.
+It contains optional storytelling, reverse-video, and Remotion migration workflows
+under `skills/`. It does not contain or replace SFrame system skills.
 
 SFrame's Settings → Plugins accepts this repository URL. Downloading a release
-installs it in the user plugin store. Enable the release, then run
-`sframe skills update --json` from an existing project to pin it there. New
-projects pin the enabled version automatically. Project-scoped skill installs
-copy the exact plugin into the project.
+installs it in the user plugin store. Select the release and enable each skill
+you want to use, then run
+`sframe skills list --json` in a project to find its skills. Use
+`sframe skills path sframe-story --pack sframe.filmmaking --json` to open a
+specific guide.
 
-The Desktop ships a fixed starter pack for offline project creation. A project
-already pinned to the starter pack keeps using that version until explicitly
-updated. Codex's own plugin installation is separate from SFrame's Plugin
-Manager.
+SFrame's system skills stay in the main repository's `skills/` directory.
+Codex's own plugin installation is separate from SFrame's Plugin Manager.
 
 Package locally from the SFrame workspace:
 
 ```sh
-cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.skills-0.1.0.zip
+cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-1.0.0.zip
 ```

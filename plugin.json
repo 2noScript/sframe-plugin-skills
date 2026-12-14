@@ -1,9 +1,9 @@
 {
   "manifest_version": 1,
-  "id": "sframe.skills",
-  "name": "SFrame Agent Skills",
-  "description": "Project editing, Comp authoring, sound generation, and CLI guidance for SFrame agents.",
-  "version": "0.1.0",
+  "id": "sframe.filmmaking",
+  "name": "SFrame Filmmaking Skills",
+  "description": "Optional story planning, reference-video reconstruction, and Remotion migration workflows.",
+  "version": "1.0.0",
   "kind": "skills_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-skills",

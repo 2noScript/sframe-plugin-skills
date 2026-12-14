@@ -5,7 +5,7 @@ description: Develop an idea into an SFrame story film. Use for scripts, visual 
 
 # Develop and assemble an SFrame story
 
-Use the brief, the approved designs, and the script as the source of truth. Stop at the requested deliverable when the user wants a concept, a script, or a storyboard. When the user asks to produce the film, deliver one [editable Comp Clip](../sframe-comp/references/comp-clips.md#comp-deliverables-from-creative-skills) with internal shots, visuals and timed media. Produce separate Comps for shots or scenes the user asks to move or trim independently. Export a video only when requested.
+Use the brief, the approved designs, and the script as the source of truth. Stop at the requested deliverable when the user wants a concept, a script, or a storyboard. When the user asks to produce the film, deliver one editable Comp Clip with internal shots, visuals and timed media. Produce separate Comps for shots or scenes the user asks to move or trim independently. Export a video only when requested. Resolve the system Comp contract with `sframe skills path comp --json`.
 
 | Stage | Deliverable and decision |
 | --- | --- |
@@ -19,6 +19,6 @@ An existing approved look covers the assets it identifies. Ask about a new princ
 
 Every character in the finished film is built in the Comp's HTML, CSS and JavaScript. Use HTML/CSS parts with JavaScript controlled poses, or mount Canvas or Three.js characters in the HTML stage and pose their parts in JavaScript. Concept art and image cutouts can supply the look of individual parts. The Comp owns the character's movement and samples it from `timeTicks`. [Character implementation](references/visual-development.md#build-characters-for-the-comp)
 
-When using a Comp template, implement every technique declared by its guide in a visible layer. Load third-party JavaScript libraries from pinned HTTPS CDNs with integrity. Keep the story's own code and assets in its Comp. [Comp authoring contract](../sframe-comp/SKILL.md#third-party-libraries-use-a-cdn)
+When using a Comp template, implement every technique declared by its guide in a visible layer. Load third-party JavaScript libraries from pinned HTTPS CDNs with integrity. Keep the story's own code and assets in its Comp. Follow the resolved system Comp skill's third-party library contract.
 
-For folded-paper visuals, use the [Papercraft production guide](../sframe-comp/references/papercraft.md). If the brief names a template, look up its ID and guide in the [Comp template catalog](../sframe-comp/references/comp-templates.md) before building the kit. Use [SFrame authoring](../sframe-comp/SKILL.md) and its [graphics library guide](../sframe-comp/references/comp-graphics.md) for implementation. Use the [media skill](../sframe-media/SKILL.md) for narration and the [Editor skill](../sframe-edit/SKILL.md) for live Timeline edits.
+For folded-paper visuals, read `references/papercraft.md` relative to the resolved system Comp skill. If the brief names a template, use the Comp skill's `references/comp-templates.md` to look up its ID and guide before building the kit. Read its `references/comp-graphics.md` for implementation. Resolve `sframe-media` for narration and `sframe-edit` for live Timeline edits with `sframe skills path <name> --json`.

@@ -30,8 +30,9 @@ elif [[ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]; then
 fi
 
 test -s skills/README.md
-test -s skills/sframe-comp/SKILL.md
-test -s skills/sframe-edit/SKILL.md
+test -s skills/sframe-story/SKILL.md
+test -s skills/sframe-reverse-video/SKILL.md
+test -s skills/sframe-remotion-migration/SKILL.md
 git ls-tree -r "$GITHUB_SHA" -- plugin.json LICENSE skills | awk '$1 !~ /^100(644|755)$/ {exit 1}'
 asset="$RUNNER_TEMP/$id-$version.zip"
 git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json LICENSE skills
