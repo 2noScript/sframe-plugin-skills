@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFrame Photo-to-Chibi Traits",
+  "type": "object",
+  "required": ["skin_hex", "hair_style", "hair_hex", "glasses", "outfit_type", "outfit_hex", "accessories", "signature_feature"],
+  "properties": {
+    "skin_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "hair_style": { "type": "string", "enum": ["short_spiky", "bob", "bun", "flaps", "long_wavy", "curly"] },
+    "hair_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "glasses": { "type": "boolean" },
+    "outfit_type": { "type": "string", "enum": ["shirt", "aodai", "hoodie", "suit", "tunic"] },
+    "outfit_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "accessories": { "type": "array", "items": { "type": "string" } },
+    "signature_feature": { "type": "string" }
+  }
+}
