@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "duration_seconds": 0.75,
+  "sample_rate": 48000,
+  "seed": 5,
+  "layers": [
+    {
+      "kind": "tone",
+      "start_seconds": 0.0,
+      "duration_seconds": 0.65,
+      "frequency_hz": 587.33,
+      "waveform": "sine",
+      "gain": 0.1,
+      "pan": -0.15,
+      "attack_seconds": 0.01,
+      "release_seconds": 0.5
+    },
+    {
+      "kind": "tone",
+      "start_seconds": 0.12,
+      "duration_seconds": 0.62,
+      "frequency_hz": 880.0,
+      "waveform": "sine",
+      "gain": 0.09,
+      "pan": 0.15,
+      "attack_seconds": 0.01,
+      "release_seconds": 0.48
+    },
+    {
+      "kind": "tone",
+      "start_seconds": 0.0,
+      "duration_seconds": 0.7,
+      "frequency_hz": 293.66,
+      "waveform": "triangle",
+      "gain": 0.04,
+      "pan": 0.0,
+      "attack_seconds": 0.02,
+      "release_seconds": 0.55
+    }
+  ]
+}

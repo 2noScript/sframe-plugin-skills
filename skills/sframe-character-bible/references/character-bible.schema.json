@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFrame Character & Set Consistency Bible",
+  "type": "object",
+  "required": ["series_title", "style_mode", "characters", "sets"],
+  "properties": {
+    "series_title": { "type": "string" },
+    "style_mode": { "type": "string", "enum": ["chibi_standee", "puppet_tall", "svg_rig", "papercraft_3d"] },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "proportions", "outline", "palette", "expressions", "poses", "held_props"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "proportions": { "type": "string" },
+          "outline": {
+            "type": "object",
+            "required": ["ink_hex", "ink_px"],
+            "properties": {
+              "ink_hex": { "type": "string" },
+              "ink_px": { "type": "number" },
+              "cutout_rim_hex": { "type": "string" }
+            }
+          },
+          "palette": { "type": "object", "additionalProperties": { "type": "string" } },
+          "expressions": { "type": "array", "items": { "type": "string" } },
+          "poses": { "type": "array", "items": { "type": "string" } },
+          "held_props": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "sets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "palette", "landmarks"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "palette": { "type": "object", "additionalProperties": { "type": "string" } },
+          "landmarks": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

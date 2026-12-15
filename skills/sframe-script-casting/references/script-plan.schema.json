@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFrame Complete Pre-Production Plan",
+  "type": "object",
+  "required": ["title", "duration_s", "aspect_ratio", "target_skill", "settings", "cast", "props", "audio_plan", "lines"],
+  "properties": {
+    "title": { "type": "string" },
+    "duration_s": { "type": "number", "minimum": 1 },
+    "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+    "target_skill": { "type": "string" },
+    "settings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "scene_type", "time_of_day", "hex_palette", "lighting_mood", "layers", "ambient_cue"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "scene_type": { "type": "string", "enum": ["interior", "exterior", "dream_fantasy", "cutaway_explainer", "action_arena", "establishing"] },
+          "time_of_day": { "type": "string", "enum": ["day", "sunset", "night", "rain"] },
+          "hex_palette": { "type": "object", "additionalProperties": { "type": "string" } },
+          "lighting_mood": { "type": "string" },
+          "layers": {
+            "type": "object",
+            "required": ["foreground", "midground", "background"],
+            "properties": {
+              "foreground": { "type": "string" },
+              "midground": { "type": "string" },
+              "background": { "type": "string" }
+            }
+          },
+          "ambient_cue": { "type": "string" }
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "tier", "role", "gender", "tone_vibe", "key_expressions", "visual_design", "voice"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "tier": { "type": "string", "enum": ["lead", "supporting", "extra"] },
+          "role": { "type": "string" },
+          "gender": { "type": "string", "enum": ["female", "male", "other"] },
+          "tone_vibe": { "type": "string" },
+          "key_expressions": { "type": "array", "items": { "type": "string" } },
+          "visual_design": {
+            "type": "object",
+            "required": ["silhouette", "outfit_accessories", "hex_palette", "signature_prop", "visual_hook"],
+            "properties": {
+              "silhouette": { "type": "string" },
+              "outfit_accessories": { "type": "string" },
+              "hex_palette": { "type": "object", "additionalProperties": { "type": "string" } },
+              "signature_prop": { "type": "string" },
+              "visual_hook": { "type": "string" }
+            }
+          },
+          "voice": {
+            "type": "object",
+            "required": ["profile_id", "profile_name", "provider", "needs_clone"],
+            "properties": {
+              "profile_id": { "type": ["string", "null"] },
+              "profile_name": { "type": "string" },
+              "provider": { "type": "string" },
+              "needs_clone": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "hex_colors", "visual_shape", "beats"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string", "enum": ["hero", "held", "set"] },
+          "owner_id": { "type": ["string", "null"] },
+          "hex_colors": { "type": "array", "items": { "type": "string" } },
+          "visual_shape": { "type": "string" },
+          "beats": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "audio_plan": {
+      "type": "object",
+      "required": ["bgm", "sfx"],
+      "properties": {
+        "bgm": {
+          "type": "object",
+          "required": ["file", "recipe", "mood", "duration_s"],
+          "properties": {
+            "file": { "type": "string" },
+            "recipe": { "type": "string" },
+            "mood": { "type": "string" },
+            "duration_s": { "type": "number" }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "file", "at_s", "duration_s"],
+            "properties": {
+              "id": { "type": "string" },
+              "file": { "type": "string" },
+              "at_s": { "type": "number" },
+              "duration_s": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "beat", "setting_id", "transition_in", "speaker", "text", "emotion", "action", "camera_hint", "start_s", "duration_s"],
+        "properties": {
+          "id": { "type": "string" },
+          "beat": { "type": "string", "enum": ["hook", "setup", "twist", "climax", "ending"] },
+          "setting_id": { "type": "string" },
+          "transition_in": { "type": "string", "enum": ["cut", "flash", "whip_pan", "dissolve", "card_wipe"] },
+          "speaker": { "type": "string" },
+          "text": { "type": "string" },
+          "emotion": { "type": "string" },
+          "action": { "type": "string" },
+          "camera_hint": { "type": "string" },
+          "start_s": { "type": "number" },
+          "duration_s": { "type": "number" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "duration_seconds": 0.85,
+  "sample_rate": 48000,
+  "seed": 202,
+  "layers": [
+    {
+      "kind": "tone",
+      "start_seconds": 0.0,
+      "duration_seconds": 0.28,
+      "frequency_hz": 220.0,
+      "waveform": "saw",
+      "gain": 0.07,
+      "pan": -0.2,
+      "attack_seconds": 0.02,
+      "release_seconds": 0.18
+    },
+    {
+      "kind": "tone",
+      "start_seconds": 0.12,
+      "duration_seconds": 0.28,
+      "frequency_hz": 330.0,
+      "waveform": "saw",
+      "gain": 0.07,
+      "pan": -0.1,
+      "attack_seconds": 0.02,
+      "release_seconds": 0.18
+    },
+    {
+      "kind": "tone",
+      "start_seconds": 0.24,
+      "duration_seconds": 0.28,
+      "frequency_hz": 440.0,
+      "waveform": "saw",
+      "gain": 0.07,
+      "pan": 0.0,
+      "attack_seconds": 0.02,
+      "release_seconds": 0.18
+    },
+    {
+      "kind": "tone",
+      "start_seconds": 0.36,
+      "duration_seconds": 0.28,
+      "frequency_hz": 550.0,
+      "waveform": "saw",
+      "gain": 0.07,
+      "pan": 0.10000000000000003,
+      "attack_seconds": 0.02,
+      "release_seconds": 0.18
+    },
+    {
+      "kind": "tone",
+      "start_seconds": 0.48,
+      "duration_seconds": 0.28,
+      "frequency_hz": 660.0,
+      "waveform": "saw",
+      "gain": 0.07,
+      "pan": 0.2,
+      "attack_seconds": 0.02,
+      "release_seconds": 0.18
+    }
+  ]
+}
