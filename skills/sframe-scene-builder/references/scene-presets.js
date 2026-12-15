@@ -744,6 +744,165 @@ export function buildChibiProp(root, tracker, propSpec, palette = CUSTOM_FALLBAC
     return addChunkyBox(root, tracker, 1.4, 0.44, 0.12, accentMat, pos, rotY);
   }
 
+  if (type === 'sofa') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    addChunkyBox(g, tracker, 1.65, 0.34, 0.72, accentMat, [0, 0.24, 0]);
+    addChunkyBox(g, tracker, 1.65, 0.56, 0.18, accentMat, [0, 0.62, -0.27]);
+    addChunkyBox(g, tracker, 0.2, 0.44, 0.72, accentMat, [-0.74, 0.38, 0]);
+    addChunkyBox(g, tracker, 0.2, 0.44, 0.72, accentMat, [0.74, 0.38, 0]);
+    addChunkyBox(g, tracker, 0.32, 0.26, 0.16, creamMat, [-0.4, 0.48, -0.12], 0.15);
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'bookshelf') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    addChunkyBox(g, tracker, 1.2, 1.85, 0.38, woodMat, [0, 0.925, 0]);
+    for (const sy of [0.45, 0.95, 1.45]) {
+      addChunkyBox(g, tracker, 1.08, 0.05, 0.34, creamMat, [0, sy, 0.04]);
+      addChunkyBox(g, tracker, 0.14, 0.26, 0.22, accentMat, [-0.32, sy + 0.16, 0.04]);
+      addChunkyBox(g, tracker, 0.12, 0.24, 0.22, makeMatteMaterial(tracker, '#4a7c9b'), [-0.14, sy + 0.15, 0.04]);
+      addChunkyBox(g, tracker, 0.14, 0.28, 0.22, makeMatteMaterial(tracker, '#e9b85c'), [0.18, sy + 0.17, 0.04], -0.12);
+    }
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'door') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    addChunkyBox(g, tracker, 1.08, 2.15, 0.16, creamMat, [0, 1.075, 0]);
+    addChunkyBox(g, tracker, 0.9, 1.98, 0.12, woodMat, [0, 1.02, 0.03]);
+    const knob = new THREE.Mesh(tracker.trackGeo(new THREE.SphereGeometry(0.055, 10, 8)), makeMatteMaterial(tracker, '#ffd166', { metalness: 0.35, roughness: 0.4 }));
+    knob.position.set(0.32, 0.98, 0.12);
+    g.add(knob);
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'streetlamp') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    const poleMat = makeMatteMaterial(tracker, '#2d2936');
+    addChunkyBox(g, tracker, 0.12, 2.9, 0.12, poleMat, [0, 1.45, 0]);
+    addChunkyBox(g, tracker, 0.45, 0.08, 0.08, poleMat, [0.2, 2.85, 0]);
+    addLantern(g, tracker, [0.4, 2.62, 0], color || '#ffd275');
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'fence') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    for (const fx of [-0.75, -0.25, 0.25, 0.75]) {
+      addChunkyBox(g, tracker, 0.12, 0.85, 0.08, creamMat, [fx, 0.425, 0]);
+    }
+    addChunkyBox(g, tracker, 1.8, 0.09, 0.06, woodMat, [0, 0.65, 0]);
+    addChunkyBox(g, tracker, 1.8, 0.09, 0.06, woodMat, [0, 0.3, 0]);
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'car_chibi') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    addChunkyBox(g, tracker, 1.6, 0.5, 0.92, accentMat, [0, 0.4, 0]);
+    addChunkyBox(g, tracker, 0.95, 0.42, 0.8, creamMat, [-0.05, 0.82, 0]);
+    const wheelMat = makeMatteMaterial(tracker, '#2a2730');
+    for (const [wx, wz] of [[-0.5, 0.46], [0.5, 0.46], [-0.5, -0.46], [0.5, -0.46]]) {
+      const w = new THREE.Mesh(tracker.trackGeo(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 14)), wheelMat);
+      w.rotation.x = Math.PI / 2;
+      w.position.set(wx, 0.18, wz);
+      w.castShadow = true;
+      g.add(w);
+    }
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'bridge') {
+    const g = new THREE.Group();
+    g.position.set(pos[0], pos[1], pos[2]);
+    g.rotation.y = rotY;
+    g.scale.setScalar(scale);
+    addChunkyBox(g, tracker, 3.2, 0.16, 1.25, woodMat, [0, 0.28, 0]);
+    addChunkyBox(g, tracker, 3.2, 0.08, 0.08, accentMat, [0, 0.82, 0.58]);
+    addChunkyBox(g, tracker, 3.2, 0.08, 0.08, accentMat, [0, 0.82, -0.58]);
+    for (const bx of [-1.4, 0, 1.4]) {
+      addChunkyBox(g, tracker, 0.12, 0.65, 0.12, woodMat, [bx, 0.56, 0.58]);
+      addChunkyBox(g, tracker, 0.12, 0.65, 0.12, woodMat, [bx, 0.56, -0.58]);
+    }
+    root.add(g);
+    return g;
+  }
+
+  if (type === 'sticker_prop') {
+    const src = isObj
+      ? propSpec.canvas || propSpec.image || (propSpec.imgId && typeof document !== 'undefined' ? document.getElementById(propSpec.imgId) : null)
+      : null;
+    const w = (isObj && propSpec.width) || 1.0 * scale;
+    const h = (isObj && propSpec.height) || 1.0 * scale;
+    const rimColor = (isObj && propSpec.rimColor) || '#fdf2df';
+
+    let tex = null;
+    if (typeof document !== 'undefined') {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      if (ctx) {
+        if (src) {
+          ctx.fillStyle = rimColor;
+          ctx.beginPath();
+          ctx.roundRect(20, 20, 472, 472, 44);
+          ctx.fill();
+          ctx.drawImage(src, 36, 36, 440, 440);
+        } else {
+          ctx.fillStyle = rimColor;
+          ctx.beginPath();
+          ctx.roundRect(24, 24, 464, 464, 48);
+          ctx.fill();
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.roundRect(44, 44, 424, 424, 36);
+          ctx.fill();
+        }
+        tex = tracker.trackTex(new THREE.CanvasTexture(c));
+      }
+    }
+    const geo = tracker.trackGeo(new THREE.PlaneGeometry(w, h));
+    geo.translate(0, h / 2, 0);
+    const mat = tracker.trackMat(
+      new THREE.MeshStandardMaterial({
+        map: tex,
+        color: tex ? '#ffffff' : rimColor,
+        alphaTest: 0.35,
+        roughness: 0.85,
+        side: THREE.DoubleSide,
+      }),
+    );
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(pos[0], pos[1], pos[2]);
+    mesh.rotation.y = rotY;
+    mesh.castShadow = true;
+    root.add(mesh);
+    return mesh;
+  }
+
   return addChunkyBox(root, tracker, 0.7 * scale, 0.7 * scale, 0.7 * scale, accentMat, pos, rotY);
 }
 

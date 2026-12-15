@@ -82,7 +82,11 @@
               },
               "rotY": { "type": "number" },
               "scale": { "type": "number" },
-              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+              "imgId": { "type": "string" },
+              "width": { "type": "number", "minimum": 0.1 },
+              "height": { "type": "number", "minimum": 0.1 },
+              "rimColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
             }
           }
         ]

@@ -35,7 +35,7 @@ From a text description or real reference photo, emit `scene-spec.json` conformi
 - `backdrop_type`: `"indoor_wall" | "open_sky" | "city_horizon" | "forest_hills" | "waterfront" | "rooftop_sky" | "none"`
 - `palette`: `{ "sky_top", "sky_bottom", "ground", "wall", "accent", "key_light", "hemi_sky", "hemi_ground", "rim_light" }` (6-digit hex strings)
 - `lighting_mood`: `{ "key_intensity", "hemi_intensity", "fog_density", "sunbeam_opacity" }`
-- `props`: array of prop names (`"tree"`, `"pine_tree"`, `"cloud"`, `"potted_plant"`, `"lantern"`, `"window"`, `"sunbeam"`, `"desk"`, `"table"`, `"bench"`, `"umbrella"`, `"snowman"`, `"signboard"`) or `{ type, pos: [x, y, z], rotY, scale, color }` objects.
+- `props`: array of prop names (`"tree"`, `"pine_tree"`, `"cloud"`, `"potted_plant"`, `"lantern"`, `"window"`, `"sunbeam"`, `"desk"`, `"table"`, `"bench"`, `"umbrella"`, `"snowman"`, `"signboard"`, `"sofa"`, `"bookshelf"`, `"door"`, `"streetlamp"`, `"fence"`, `"car_chibi"`, `"bridge"`) or `{ type, pos: [x, y, z], rotY, scale, color }` objects, plus **`sticker_prop`** (`{ type: "sticker_prop", imgId | canvas | image, width, height, pos, rotY, rimColor }`) to turn any 2D `<img>` or `Canvas2D` asset into a shadow-casting paper-cutout 3D prop for any theme (sci-fi, café, village, modern city, fantasy, slice-of-life).
 - `atmosphere`: `{ "type": "none" | "dust" | "rain" | "fireflies" | "petals" | "snow", "count": 0..200, "speed": 0.1..5.0 }`
 - `use_paperkit_textures`: boolean (adds procedural paper-grain, wood-plank, cobble, or organic ground textures).
 
