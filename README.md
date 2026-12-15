@@ -1,7 +1,7 @@
 # SFrame Filmmaking Skills
 
 This repository is an independently versioned third-party `skills_pack` plugin.
-It contains optional AI film studio workflows (script & voice casting, photo-to-chibi, character bible, director cinematography, 3D chibi animation, HalfwayAnimated Shorts, auto-QA polish, reverse-video, and Remotion migration)
+It contains optional AI film studio workflows (script & voice casting, photo-to-chibi, chibi 3D scene builder, character bible, director cinematography, 3D chibi animation, HalfwayAnimated Shorts, auto-QA polish, reverse-video, and Remotion migration)
 under `skills/`. It does not contain or replace SFrame system skills.
 
 SFrame's Settings → Plugins accepts this repository URL. Downloading a release

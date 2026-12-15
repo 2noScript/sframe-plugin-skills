@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/2noScript/sframe-plugin-skills/skills/sframe-scene-builder/references/scene-spec.schema.json",
+  "title": "SFrame Chibi 3D Scene Spec",
+  "description": "Configuration schema for chibi-matched 3D surrounding environments in sframe-scene-builder. Supports both named presets and arbitrary custom scenes.",
+  "type": "object",
+  "required": ["time_of_day", "chibi_style", "palette"],
+  "additionalProperties": true,
+  "properties": {
+    "scene_type": {
+      "type": "string",
+      "description": "Optional preset name or 'custom' (or any descriptive label) for arbitrary scenes.",
+      "default": "custom"
+    },
+    "preset": {
+      "type": "string",
+      "description": "Optional alias for scene_type ('classroom', 'twilight_street', 'village_market', 'river_night', 'cozy_room', 'wedding_dream', or 'custom')."
+    },
+    "time_of_day": {
+      "type": "string",
+      "enum": ["morning", "afternoon", "golden_hour", "twilight", "night"]
+    },
+    "chibi_style": {
+      "type": "string",
+      "enum": ["papercraft_diorama", "cel_street", "storybook_village"]
+    },
+    "ground_style": {
+      "type": "string",
+      "enum": ["planks", "cobble", "tile", "grass", "sand", "snow", "paper"],
+      "default": "planks"
+    },
+    "backdrop_type": {
+      "type": "string",
+      "enum": ["indoor_wall", "open_sky", "city_horizon", "forest_hills", "waterfront", "rooftop_sky", "none"],
+      "default": "open_sky"
+    },
+    "use_paperkit_textures": {
+      "type": "boolean",
+      "default": true
+    },
+    "palette": {
+      "type": "object",
+      "required": ["sky_top", "sky_bottom", "ground", "wall", "accent"],
+      "additionalProperties": true,
+      "properties": {
+        "sky_top": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "sky_bottom": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "ground": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "wall": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "key_light": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "hemi_sky": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "hemi_ground": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "rim_light": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+      }
+    },
+    "lighting_mood": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key_intensity": { "type": "number", "minimum": 0.1, "maximum": 5.0 },
+        "hemi_intensity": { "type": "number", "minimum": 0.1, "maximum": 3.0 },
+        "fog_density": { "type": "number", "minimum": 0.0, "maximum": 0.25 },
+        "sunbeam_opacity": { "type": "number", "minimum": 0.0, "maximum": 0.6 }
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string" },
+          {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string" },
+              "pos": {
+                "type": "array",
+                "items": { "type": "number" },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotY": { "type": "number" },
+              "scale": { "type": "number" },
+              "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          }
+        ]
+      }
+    },
+    "atmosphere": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["none", "dust", "rain", "fireflies", "petals", "snow"]
+        },
+        "count": { "type": "integer", "minimum": 0, "maximum": 200 },
+        "speed": { "type": "number", "minimum": 0.1, "maximum": 5.0 }
+      }
+    }
+  }
+}

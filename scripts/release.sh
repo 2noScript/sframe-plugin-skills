@@ -39,6 +39,7 @@ test -s skills/sframe-character-bible/SKILL.md
 test -s skills/sframe-director-cinematography/SKILL.md
 test -s skills/sframe-auto-qa-polish/SKILL.md
 test -s skills/sframe-photo-to-chibi/SKILL.md
+test -s skills/sframe-scene-builder/SKILL.md
 git ls-tree -r "$GITHUB_SHA" -- plugin.json LICENSE skills | awk '$1 !~ /^100(644|755)$/ {exit 1}'
 asset="$RUNNER_TEMP/$id-$version.zip"
 git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json LICENSE skills

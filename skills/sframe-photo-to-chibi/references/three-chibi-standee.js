@@ -274,6 +274,9 @@ export function createThreeStandee(tex, width = 1.25, height = 1.56) {
   mesh.castShadow = true;
   return {
     mesh,
+    setMoodTint(hex = "#ffffff") {
+      mat.color.set(hex);
+    },
     dispose() {
       geo.dispose();
       mat.dispose();
@@ -397,6 +400,9 @@ export function createDatasetStandee(spriteMap, width = 1.25, height = 1.56) {
   return {
     mesh,
     setState,
+    setMoodTint(hex = "#ffffff") {
+      mat.color.set(hex);
+    },
     dispose() {
       geo.dispose();
       mat.dispose();
@@ -663,6 +669,11 @@ export function createLayeredStandee(layerMaps, width = 1.25, height = 1.56) {
     setPose: (pose) => swap(baseMat, baseSet, pose),
     setEyes: (eyeState) => swap(eyeMat, eyeSet, eyeState),
     setMouth: (mouthState) => swap(mouthMat, mouthSet, mouthState),
+    setMoodTint(hex = "#ffffff") {
+      baseMat.color.set(hex);
+      eyeMat.color.set(hex);
+      mouthMat.color.set(hex);
+    },
     dispose() {
       geo.dispose();
       baseMat.dispose();
@@ -673,4 +684,27 @@ export function createLayeredStandee(layerMaps, width = 1.25, height = 1.56) {
       }
     },
   };
+}
+
+/**
+ * Mount a standee (`createThreeStandee`, `createDatasetStandee`, or `createLayeredStandee`)
+ * into an `sframe-scene-builder` environment at `env.stageAnchors[anchorName]` and apply `env.lightingTint`.
+ */
+export function mountInEnvironment(standee, env, anchorName = "center") {
+  const target = standee?.group || standee?.mesh;
+  const anchors = env?.stageAnchors || {};
+  const pos = anchors[anchorName] || anchors.center || [0, 0, 0];
+  if (target) {
+    target.position.set(pos[0], pos[1], pos[2]);
+    target.traverse?.((obj) => {
+      if (obj.isMesh) obj.castShadow = true;
+    });
+    if (env?.root && target.parent !== env.root) {
+      env.root.add(target);
+    }
+  }
+  if (typeof standee?.setMoodTint === "function" && env?.lightingTint) {
+    standee.setMoodTint(env.lightingTint);
+  }
+  return target;
 }

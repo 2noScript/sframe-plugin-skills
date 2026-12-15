@@ -66,4 +66,6 @@ For maximum combinatorial flexibility (independent pose, blink, and lip-sync wit
 
 ### Trigger 3 — Handoff (`HANDOFF`)
 
-Emit the locked `character-bible.json` entry (`sframe-character-bible`) and Three.js standee setup snippet (with `dispose()`) for `sframe-chibi-story` or `sframe-halfway-animated`.
+Emit the locked `character-bible.json` entry (`sframe-character-bible`) and Three.js standee setup snippet (with `dispose()`) for `sframe-scene-builder`, `sframe-chibi-story`, or `sframe-halfway-animated`:
+- Every standee (`createThreeStandee`, `createDatasetStandee`, `createLayeredStandee`) exposes `setMoodTint(hex)` to match ambient lighting across day, twilight, night, rain, and warm indoor sets.
+- Use `mountInEnvironment(standee, env, anchorName = "center")` from `references/three-chibi-standee.js` to position the standee at `env.stageAnchors[anchorName]` and apply `env.lightingTint` in one call.
