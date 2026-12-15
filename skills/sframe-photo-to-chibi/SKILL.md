@@ -1,19 +1,21 @@
 ---
 name: sframe-photo-to-chibi
-description: "Convert a real photo into a Three.js + HTML/CSS/JS-ready chibi character for SFrame Comps, supporting both procedural Code Rig `THREE.CanvasTexture` and transparent RGBA PNG sprites with a dynamic mouth/blink overlay."
+description: "Convert a real photo into a Three.js + HTML/CSS/JS-ready chibi character or full Expression × Pose RGBA PNG dataset (`EXPORT_DATASET`) for SFrame Comps."
 ---
 
-# Photo to Three.js Chibi Character (`sframe-photo-to-chibi`)
+# Photo to Three.js Chibi Character & Dataset (`sframe-photo-to-chibi`)
 
-Use this skill when the user provides a portrait or reference photo and wants to turn that person into an animatable 3D paper-cutout chibi character for `sframe-chibi-story` or `sframe-halfway-animated`.
+Use this skill when the user provides a portrait or reference photo and wants to turn that person into an animatable 3D paper-cutout chibi character or a complete **Expression × Pose PNG dataset** (`dataset.json` + RGBA stickers) for `sframe-chibi-story` or `sframe-halfway-animated`.
 
-## AI Trigger Levels (Stages 1 → 3)
+## AI Trigger Levels (Stages 1 → 4)
 
 | Trigger | Fires When | Output |
 | --- | --- | --- |
 | **1. `ANALYZE_PHOTO`** | User supplies a photo/image | `photo-traits.json` (`skin_hex`, `hair_style`, `hair_hex`, `glasses`, `outfit_type`, `outfit_hex`, `accessories`, `signature_feature`) |
 | **2A. `EXPORT_CODE_RIG`** | Procedural 2D/3D rig requested (zero external image assets) | `createPhotoChibiTexture(traits, opts)` -> `createThreeStandee()` (`PlaneGeometry` + `castShadow = true`) |
-| **2B. `EXPORT_PNG_SPRITE`** | AI-illustrated PNG sprite requested (`image-generator`) | Transparent RGBA PNG via `references/cutout_sticker.py` + `createPngStandeeWithOverlay()` |
+| **2B. `EXPORT_PNG_SPRITE`** | Single AI-illustrated PNG sprite requested (`image-generator`) | Transparent RGBA PNG via `references/cutout_sticker.py` + `createPngStandeeWithOverlay()` |
+| **2C. `EXPORT_DATASET`** | Full combined `9 × 7` expression × pose dataset | Programmatic `63` RGBA PNGs + `dataset.json` + `createDatasetStandee()` |
+| **2D. `EXPORT_LAYERED_DATASET`** | Universal 3-layer chibi dataset (`base/` + `eyes/` + `mouths/`) | `7` base + `9` eyes + `8` mouths RGBA PNGs + `dataset.json` + `createLayeredStandee()` |
 | **3. `HANDOFF`** | Ready for Comp integration | `character-bible.json` character entry + Three.js standee snippet |
 
 ---
@@ -21,30 +23,47 @@ Use this skill when the user provides a portrait or reference photo and wants to
 ### Trigger 1 — Extract Photo Traits (`ANALYZE_PHOTO`)
 
 Inspect the photo and emit `photo-traits.json` conforming to `references/photo-traits.schema.json`:
-- `skin_hex` (sampled or stylized chibi tone, e.g. `"#ece7f0"` or warm `"#f6d4b8"`), `hair_style` (`"short_spiky" | "bob" | "bun" | "flaps" | "long_wavy" | "curly"`), `hair_hex`
-- `glasses` (`true | false`), `outfit_type` (`"shirt" | "aodai" | "hoodie" | "suit" | "tunic"`), `outfit_hex`, `accessories` (`string[]`), `signature_feature` (1–2 unmistakable traits).
+- `skin_hex`, `hair_style` (`"short_spiky" | "bob" | "bun" | "flaps" | "long_wavy" | "curly"`), `hair_hex`
+- `glasses` (`true | false`), `outfit_type` (`"shirt" | "aodai" | "hoodie" | "suit" | "tunic"`), `outfit_hex`, `accessories` (`string[]`), `signature_feature`.
 
 ---
 
-### Trigger 2A — Procedural Code Rig (`EXPORT_CODE_RIG`)
+### Trigger 2A & 2B — Single Standee (`EXPORT_CODE_RIG` / `EXPORT_PNG_SPRITE`)
 
-Use `createPhotoChibiTexture` + `createThreeStandee` (`references/three-chibi-standee.js`):
-- Draws a `512×640` `THREE.CanvasTexture` with `#fdf2df` die-cut sticker rim, `#3b2a26` dark outline, all 9 expressions, 8 Hz speaking mouth-cycle (`speakClosed`, `speakHalf`, `speakOpen`, `speakGrin`), and 7 limb/stance poses (`idle`, `point`, `handsUp`, `hips`, `think`, `wave`, `run`).
-- Mounts onto `PlaneGeometry` pivoted at `y = 0` with `alphaTest: 0.45` and `castShadow = true`.
+- **Code Rig**: `createPhotoChibiTexture` + `createThreeStandee` (`references/three-chibi-standee.js`) draws a `512×640` `THREE.CanvasTexture` with `#fdf2df` die-cut rim and `#3b2a26` dark outline.
+- **PNG Sprite**: Generate front-facing chibi on `#00FF00`, run `python3 references/cutout_sticker.py input.png output.png --border 14`, preload via `<img id="sticker-img" hidden>` in `index.html`, and draw onto `THREE.CanvasTexture` in synchronous `mount()` (QuickJS worker-safe; avoid `async mount` + `TextureLoader.loadAsync`).
 
 ---
 
-### Trigger 2B — PNG Sprite + Dynamic 3D Overlay (`EXPORT_PNG_SPRITE`)
+### Trigger 2C — Full Chibi Expression × Pose Dataset (`EXPORT_DATASET`)
 
-1. Generate a front-facing chibi illustration on a solid `#00FF00` chroma-key background.
-2. Strip the green background to transparent RGBA PNG and add a `#fdf2df` die-cut sticker border:
+Standard **9 × 7 Dataset Matrix** (`63` states):
+- **9 Expressions**: `neutral`, `happy`, `speaking_open`, `shock`, `panic`, `smug`, `annoyed`, `blush`, `sad`
+- **7 Poses**: `idle`, `wave`, `point`, `hands_up`, `hips`, `think`, `run`
+
+Two dataset generation paths:
+1. **Primary — Code-Based Dataset (`references/export-dataset.html` + `references/export-dataset.mjs`)**: Takes `photo-traits.json` and programmatically renders all **`9 × 7 = 63` transparent RGBA PNG sprites** + **`dataset.json`** directly in code (`renderDatasetFromTraits(traits)`). 100% deterministic, pixel-aligned, zero grid drift.
+2. **Optional Mode B — AI-Illustrated Grid/Batch Dataset (`references/cutout_sticker.py --grid`)**: Generate consistent multi-expression or multi-pose sprite sheets on `#00FF00` chroma from the base chibi PNG, then slice, chroma-key, sticker-rim (`#fdf2df`), and emit `dataset.json`:
    ```sh
-   python3 references/cutout_sticker.py input.png output-sticker.png --border 14
+   python3 references/cutout_sticker.py sheet.png --grid 3 3 \
+     --labels "neutral_idle,happy_wave,speaking_open_point,shock_hands_up,panic_hands_up,smug_hips,annoyed_hips,blush_idle,sad_think" \
+     --dataset-out ./dataset --border 14
    ```
-3. Load `output-sticker.png` via `THREE.TextureLoader` using `createPngStandeeWithOverlay()` (`references/three-chibi-standee.js`), which attaches a dynamic Canvas2D mouth/blink overlay plane (`z + 0.015`) in 3D space for 8 Hz lip-sync and idle blinking.
+
+For Three.js playback, preload the dataset `<img>` tags and use `createDatasetStandee(spriteMap, width, height)` (`references/three-chibi-standee.js`) to swap `(expression, pose)` deterministically in `renderFrame({ timeTicks })`.
+
+---
+
+### Trigger 2D — Universal 3-Layer Chibi Dataset (`EXPORT_LAYERED_DATASET`)
+
+For maximum combinatorial flexibility (independent pose, blink, and lip-sync without multiplying files), export the **3-layer dataset** via `renderLayeredDatasetFromTraits(traits)` (`references/export-dataset.mjs` / `references/export-dataset.html`):
+- `base/` (`7` poses, blank head without eyes/mouth): `idle`, `wave`, `point`, `hands_up`, `hips`, `think`, `run`.
+- `eyes/` (`9` states): `open_neutral`, `happy_arc`, `shock_wide`, `panic_wavy`, `smug_half`, `annoyed_glare`, `sad_droop`, `blink_half`, `blink_closed`.
+- `mouths/` (`8` visemes/emotions): `closed`, `half`, `open_wide`, `round_u`, `grin`, `pout`, `wavy_panic`, `frown`.
+- `dataset.json` `layers` manifest + runtime Three.js playback via `createLayeredStandee(layerMaps, width, height)` (`z = 0` base, `z = 0.004` eyes, `z = 0.008` mouth; deterministic `setPose()`, `setEyes()` for 3.2s blink cycle, and `setMouth()` for 8 Hz lip-sync).
 
 ---
 
 ### Trigger 3 — Handoff (`HANDOFF`)
 
-Emit the locked `character-bible.json` entry (`sframe-character-bible`) and the Three.js standee setup snippet (including `dispose()`) for `sframe-chibi-story` or `sframe-halfway-animated`.
+Emit the locked `character-bible.json` entry (`sframe-character-bible`) and Three.js standee setup snippet (with `dispose()`) for `sframe-chibi-story` or `sframe-halfway-animated`.

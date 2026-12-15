@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SFrame Photo-to-Chibi Dataset Generator (9x7 & 3-Layer)</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js": "sha256-hrzuJItk9EvPwjwzGudGGQYZV9WcqwQBcdy2+1kAvrY=",
+        "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.core.min.js": "sha256-Dp3SeT4B0NnrTyqwC0/83USIJ16+vuXDH6jTR7wp8L8="
+      }
+    }
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #181a20; color: #f4f1ea; margin: 24px; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    textarea { width: 100%; max-width: 680px; height: 110px; font-family: monospace; background: #23262f; color: #f4f1ea; border: 1px solid #444; padding: 8px; }
+    button { padding: 10px 16px; font-weight: 700; border-radius: 8px; border: 0; cursor: pointer; background: #f5cb5c; color: #181a20; }
+    .grid { display: grid; grid-template-columns: repeat(7, minmax(96px, 1fr)); gap: 10px; margin-top: 16px; }
+    .cell { background: #252833; border-radius: 8px; padding: 6px; text-align: center; font-size: 11px; }
+    .cell img { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <h1>Photo-to-Chibi Dataset Generator (9×7 Combined &amp; 3-Layer Base/Eyes/Mouths)</h1>
+  <div class="controls">
+    <textarea id="traits-input">{"skin_hex":"#ece7f0","hair_style":"flaps","hair_hex":"#3b2a26","glasses":true,"outfit_type":"shirt","outfit_hex":"#dcebe4","accessories":["glasses"],"signature_feature":"round glasses"}</textarea>
+    <button id="render-btn">Render 63 Combined</button>
+    <button id="render-layered-btn">Render 3-Layer (7+9+8)</button>
+    <button id="dl-manifest-btn">Download dataset.json</button>
+  </div>
+  <div id="grid" class="grid"></div>
+
+  <script type="module">
+    import { renderDatasetFromTraits, renderLayeredDatasetFromTraits } from "./export-dataset.mjs";
+
+    let latestManifest = null;
+    const grid = document.getElementById("grid");
+
+    function showItems(items) {
+      grid.innerHTML = "";
+      for (const item of items) {
+        const div = document.createElement("div");
+        div.className = "cell";
+        div.innerHTML = `<a download="${item.file}" href="${item.dataUrl}"><img src="${item.dataUrl}" alt="${item.key}"></a><div>${item.file}</div>`;
+        grid.appendChild(div);
+      }
+    }
+
+    function runCombined() {
+      const traits = JSON.parse(document.getElementById("traits-input").value);
+      const res = renderDatasetFromTraits(traits);
+      latestManifest = res.manifest;
+      showItems(res.items);
+    }
+
+    function runLayered() {
+      const traits = JSON.parse(document.getElementById("traits-input").value);
+      const res = renderLayeredDatasetFromTraits(traits);
+      latestManifest = res.manifest;
+      showItems([...res.base, ...res.eyes, ...res.mouths]);
+    }
+
+    document.getElementById("render-btn").addEventListener("click", runCombined);
+    document.getElementById("render-layered-btn").addEventListener("click", runLayered);
+    document.getElementById("dl-manifest-btn").addEventListener("click", () => {
+      if (!latestManifest) runCombined();
+      const blob = new Blob([JSON.stringify(latestManifest, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dataset.json";
+      a.click();
+    });
+
+    runLayered();
+  </script>
+</body>
+</html>
