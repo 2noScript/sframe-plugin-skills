@@ -1,6 +1,6 @@
 ---
 name: sframe-auto-qa-polish
-description: Trigger-driven pre-render QA & polish workflow for SFrame Comps: validates syntax/fingerprint/contract (`CONTRACT`), inspects multi-timestamp snapshots and A->B->A seek determinism (`SEEK_AND_SNAPSHOT`), checks 9:16 Shorts safe-zone, caption-over-face collisions, and 16:9 Library framing (`SAFEZONE_AND_LAYOUT`), audits WAV existence, dialogue overlap, and Voice/BGM/SFX dB balance (`AUDIO_BALANCE`), and iterates fixes before approving `sframe render` (`FIX_AND_RENDER`).
+description: "Trigger-driven pre-render QA & polish workflow for SFrame Comps: validates syntax/fingerprint/contract (`CONTRACT`), inspects multi-timestamp snapshots and A->B->A seek determinism (`SEEK_AND_SNAPSHOT`), checks 9:16 Shorts safe-zone, caption-over-face collisions, and 16:9 Library framing (`SAFEZONE_AND_LAYOUT`), audits WAV existence, dialogue overlap, and Voice/BGM/SFX dB balance (`AUDIO_BALANCE`), and iterates fixes before approving `sframe render` (`FIX_AND_RENDER`)."
 ---
 
 # Auto-QA & Polish Workflow (`sframe-auto-qa-polish`)

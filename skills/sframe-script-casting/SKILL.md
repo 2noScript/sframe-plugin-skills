@@ -1,6 +1,6 @@
 ---
 name: sframe-script-casting
-description: Trigger-driven pre-production pipeline for SFrame stories and Shorts: turns an idea into a beat-structured script (`SCRIPT`), extracts settings (`settings[]`), tiered cast (`lead`/`supporting`/`extra` with `visual_design`), and props (`props[]`) (`CAST`), casts or clones VieNeu voices per character (`VOICE_CASTING` / `CLONE_VOICE`), designs procedural BGM/SFX (`AUDIO_DESIGN`), and emits `script-plan.json` (`HANDOFF`).
+description: "Trigger-driven pre-production pipeline for SFrame stories and Shorts: turns an idea into a beat-structured script (`SCRIPT`), extracts settings (`settings[]`), tiered cast (`lead`/`supporting`/`extra` with `visual_design`), and props (`props[]`) (`CAST`), casts or clones VieNeu voices per character (`VOICE_CASTING` / `CLONE_VOICE`), designs procedural BGM/SFX (`AUDIO_DESIGN`), and emits `script-plan.json` (`HANDOFF`)."
 ---
 
 # Script, World, Casting, Props & Voice Pre-Production (`sframe-script-casting`)
