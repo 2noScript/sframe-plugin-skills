@@ -3,6 +3,8 @@ name: sframe-remotion-migration
 description: Port a Remotion source composition to an editable SFrame project and verify its timing and rendered frames against the source. Use when the user supplies Remotion code or asks to migrate a Remotion composition.
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Migrate Remotion to SFrame
 
 Deliver the migrated Remotion composition as validated SFrame Comp Clips in an editable project with `project.json` and local media. Resolve the system Comp contract with `sframe skills path comp --json`. Use one Comp for the composition unless the user needs separately editable scenes or shots. For a rendered video without source code, use [sframe-reverse-video](../sframe-reverse-video/SKILL.md).

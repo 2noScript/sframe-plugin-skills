@@ -3,6 +3,8 @@ name: sframe-chibi-story
 description: Create Pro-grade 3D paper-cutout chibi storytelling Comps in SFrame (`quá Siêu` style) with expressive facial acting, 8 Hz speaking lip-sync, idle blinking, limb/stance gestures, 4-layer 3D diorama staging, cinematic camera grammar, multi-voice VieNeu narration, and procedural `sframe sound` BGM/SFX.
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Pro 3D Paper-Cutout Chibi Storytelling (`sframe-chibi-story`)
 
 Use this skill to build lively, cinematic Vietnamese chibi storytelling Comps (9:16 `1080×1920` or 16:9 `960×540`) in a **4-layer 3D perspective diorama** populated by **crisp 2D paper-cutout chibi standee sprites**.
@@ -44,7 +46,7 @@ For template `150` (`vietnamese-chibi-village-story`) and Comp package rules, re
   - **Whip-pan / snap-zoom punch-in** (`easeOutBack`) to face closeup on punchlines.
   - **Dutch tilts** (`±5°–9°`) on comedic/tense beats + **shock micro-shake** (`Math.sin(s * 52) * 0.032 * Math.exp(-dt * 1.8)`).
   - **Scene transition stingers**: Crisp `0.10–0.15s` card-wipe or flash stinger between major acts.
-- **Cleanup**: Dispose all geometries, materials, textures, and `renderer` in `dispose()`.
+- **Cleanup**: Dispose all geometries, materials, textures, and `renderer` in `dispose({ state })`.
 
 ## 4. Multi-Voice Narration & Procedural Audio (`sframe audio` + `sframe sound`)
 

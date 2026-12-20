@@ -1,5 +1,7 @@
 # SFrame Filmmaking Skills
 
+This release targets [SFrame Clip API 1](https://github.com/2noScript/sframe-sdk/releases/tag/v0.1.0-dev.0). Use a matching SFrame build. Each clip uses a complete HTML document, style.css and an animation.js module with a default SFrame.defineClip export. Run `sframe validate-clip <directory> --json` before testing the rendered result.
+
 This repository is an independently versioned third-party `skills_pack` plugin.
 It contains optional AI film studio workflows (script & voice casting, photo-to-chibi, chibi 3D scene builder, character bible, director cinematography, 3D chibi animation, HalfwayAnimated Shorts, auto-QA polish, reverse-video, and Remotion migration)
 under `skills/`. It does not contain or replace SFrame system skills.

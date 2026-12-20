@@ -3,6 +3,8 @@ name: sframe-photo-to-chibi
 description: "Convert a real photo into a Three.js + HTML/CSS/JS-ready chibi character or full Expression × Pose RGBA PNG dataset (`EXPORT_DATASET`) for SFrame Comps."
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Photo to Three.js Chibi Character & Dataset (`sframe-photo-to-chibi`)
 
 Use this skill when the user provides a portrait or reference photo and wants to turn that person into an animatable 3D paper-cutout chibi character or a complete **Expression × Pose PNG dataset** (`dataset.json` + RGBA stickers) for `sframe-chibi-story` or `sframe-halfway-animated`.
@@ -50,7 +52,7 @@ Two dataset generation paths:
      --dataset-out ./dataset --border 14
    ```
 
-For Three.js playback, preload the dataset `<img>` tags and use `createDatasetStandee(spriteMap, width, height)` (`references/three-chibi-standee.js`) to swap `(expression, pose)` deterministically in `renderFrame({ timeTicks })`.
+For Three.js playback, preload the dataset `<img>` tags and use `createDatasetStandee(spriteMap, width, height)` (`references/three-chibi-standee.js`) to swap `(expression, pose)` deterministically in `renderFrame({ state, timeTicks, params })`.
 
 ---
 
@@ -66,6 +68,6 @@ For maximum combinatorial flexibility (independent pose, blink, and lip-sync wit
 
 ### Trigger 3 — Handoff (`HANDOFF`)
 
-Emit the locked `character-bible.json` entry (`sframe-character-bible`) and Three.js standee setup snippet (with `dispose()`) for `sframe-scene-builder`, `sframe-chibi-story`, or `sframe-halfway-animated`:
+Emit the locked `character-bible.json` entry (`sframe-character-bible`) and Three.js standee setup snippet (with `dispose({ state })`) for `sframe-scene-builder`, `sframe-chibi-story`, or `sframe-halfway-animated`:
 - Every standee (`createThreeStandee`, `createDatasetStandee`, `createLayeredStandee`) exposes `setMoodTint(hex)` to match ambient lighting across day, twilight, night, rain, and warm indoor sets.
 - Use `mountInEnvironment(standee, env, anchorName = "center")` from `references/three-chibi-standee.js` to position the standee at `env.stageAnchors[anchorName]` and apply `env.lightingTint` in one call.

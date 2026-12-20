@@ -3,6 +3,8 @@ name: sframe-character-bible
 description: Trigger-driven Character & Set Consistency Bible for SFrame multi-scene films and episodic series. Locks proportions, hex palettes, outfits, expression sheets, limb/pose rigs, held props, and recurring set anchors into `character-bible.json`.
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Character & Set Consistency Bible (`sframe-character-bible`)
 
 Use this skill whenever a project has recurring characters or locations across multiple shots, scenes, or episodes. It prevents visual drift ("character changing face/outfit between cuts") by emitting a locked `character-bible.json` before animation begins.

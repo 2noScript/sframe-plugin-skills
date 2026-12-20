@@ -3,6 +3,8 @@ name: sframe-script-casting
 description: "Trigger-driven pre-production pipeline for SFrame stories and Shorts: turns an idea into a beat-structured script (`SCRIPT`), extracts settings (`settings[]`), tiered cast (`lead`/`supporting`/`extra` with `visual_design`), and props (`props[]`) (`CAST`), casts or clones VieNeu voices per character (`VOICE_CASTING` / `CLONE_VOICE`), designs procedural BGM/SFX (`AUDIO_DESIGN`), and emits `script-plan.json` (`HANDOFF`)."
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Script, World, Casting, Props & Voice Pre-Production (`sframe-script-casting`)
 
 Use this skill whenever a user gives a story idea, topic, or dialogue prompt and needs complete, structured pre-production before animating a Comp. Execute each stage **only when its trigger fires**, and stop early if the user only requested that stage.

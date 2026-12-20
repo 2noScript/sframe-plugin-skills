@@ -3,6 +3,8 @@ name: sframe-halfway-animated
 description: Create theme-agnostic Hybrid 2D/3D Puppet & VFX Shorts Comps in SFrame (9:16 1080×1920) using `three@0.185.0` + `gsap@3.13.0`, cel-shaded 3D sets with cast shadows, expressive 2D puppet standees, Ben-Day halftone & navy speed-line cutaways, towering energy VFX, and 1-word kinetic captions.
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Hybrid 2D/3D Puppet & VFX Shorts (`sframe-halfway-animated`)
 
 Use this skill to produce high-retention 45–75s vertical (`1080×1920`, 9:16) animated explainer, matchup, or comedy-debate Shorts for **any genre** (anime/game matchups, tech/coding metaphors, history/lore explainers, sci-fi/fantasy skits, or everyday debates), powered by `three@0.185.0` + `gsap@3.13.0`.
@@ -23,7 +25,7 @@ Resolve the system Comp contract with `sframe skills path comp --json`.
 
 - **True 3D Cel-Shaded Set (`three@0.185.0`, `references/set-3d.js`)**:
   - Use `createCelSet(scene, theme)` to build perspective 3D environments (ground plane with `receiveShadow = true`, perspective lane markings, buildings with emissive window glow, streetlights, and atmospheric fog) and `createStandee2D(tex, width, height, x, z)` to mount 2D puppet `CanvasTexture` planes with `castShadow = true`.
-  - Use `CAMERA_SHOTS` presets (`wideTwoShot`, `mediumFocus`, `pulledBackPillar` — pulled-back wide 3D camera for towering vertical VFX pillars) driven by `gsap.timeline({ paused: true }).seek(seconds)` + `dispose()`.
+  - Use `CAMERA_SHOTS` presets (`wideTwoShot`, `mediumFocus`, `pulledBackPillar` — pulled-back wide 3D camera for towering vertical VFX pillars) driven by `gsap.timeline({ paused: true }).seek(seconds)` + `dispose({ state })`.
 - **2D Puppet Standees** (`references/puppet-rig.js`):
   - Support both **chibi (`1:2–1:3` head-to-body)** and **tall stylized (`~3.5–4` heads tall)** proportions, with crisp `2–3px` (`6–10px` at 1080p) `#111111` outlines, flat cel fills + minimal 2-tone shadows, and swappable poses (`idle`, `guard`, `dash`, `charge`, `strike`, `ko`) & expressions (`focus`, `smirk`, `shock`, `rage`).
 - **Enhanced Comic & Tactical Cutaways**:
@@ -62,8 +64,8 @@ Load `gsap@3.13.0` and `three@0.185.0` from pinned HTTPS CDN URLs with SHA-256 S
 </head>
 ```
 
-- **Three.js Rules**: Do **not** assign `renderer.outputColorSpace` (read-only in SFrame's worker). Dispose all geometries, materials, textures, and `renderer` in `dispose()`.
-- **Deterministic GSAP Choreography**: Build `const tl = gsap.timeline({ paused: true })` inside `mount`, then call `tl.seek(seconds)` in `renderFrame({ timeTicks })` (`tl.kill()` in `dispose()`). Pair with `impactShake()` for hits.
+- **Three.js Rules**: Do **not** assign `renderer.outputColorSpace` (read-only in SFrame's worker). Dispose all geometries, materials, textures, and `renderer` in `dispose({ state })`.
+- **Deterministic GSAP Choreography**: Build `const tl = gsap.timeline({ paused: true })` inside `mount`, then call `tl.seek(seconds)` in `renderFrame({ state, timeTicks, params })` (`tl.kill()` in `dispose({ state })`). Pair with `impactShake()` for hits.
 - **3-Act Pacing (45–75s)**: `Act 1 Setup (0–15%)` -> `Act 2 Escalation + Cutaways (15–80%)` -> `Act 3 Finisher & Debate Hook (80–100%)`.
 
 ## 5. Narration, Procedural SFX & Validation

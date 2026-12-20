@@ -3,6 +3,8 @@ name: sframe-scene-builder
 description: "Build chibi-matched 3D surrounding environments and diorama sets in Three.js (three@0.185.0) for any arbitrary scene or preset, tailored for 2D/3D chibi characters (sframe-photo-to-chibi, sframe-chibi-story, sframe-halfway-animated)."
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Chibi-Matched 3D Scene Builder (`sframe-scene-builder`)
 
 Use this skill to design and build **chibi-proportioned 3D surrounding environments and miniature diorama sets** (`three@0.185.0`) for **any arbitrary scene** (cafés, beaches, rooftops, snowy forests, shrines, sci-fi labs, classrooms, streets, etc.) tailored for 2D/3D chibi standees and puppets (`sframe-photo-to-chibi`, `sframe-chibi-story`, `sframe-halfway-animated`).
@@ -13,7 +15,7 @@ Every set enforces:
 - **Storybook matte / cel-shaded materials** (`roughness: 0.78–0.94`, `metalness: 0.0–0.08`)
 - **Rounded chunky props & modular procedural blocks**
 - **Grounded shadows** (`receiveShadow = true` ground planes; `castShadow = true` key props)
-- **Deterministic `timeTicks` atmosphere particles** (`dust`, `rain`, `fireflies`, `petals`, `snow`) and clean `dispose()`.
+- **Deterministic `timeTicks` atmosphere particles** (`dust`, `rain`, `fireflies`, `petals`, `snow`) and clean `dispose({ state })`.
 
 ## AI Trigger Levels (Stages 1 -> 3)
 
@@ -85,7 +87,7 @@ For bespoke compositions, `references/scene-presets.js` also exports the 5 modul
 - `buildChibiLighting(root, palette, mood)`
 - `buildChibiAtmosphere(root, tracker, atmoCfg, accentHex)`
 
-In `renderFrame({ timeTicks })`, drive atmosphere deterministically via `updateEnvironmentAtmosphere(env, timeTicks / 120000)` (never `Date.now()` or `requestAnimationFrame`), and clean up with `env.dispose()`.
+In `renderFrame({ state, timeTicks, params })`, drive atmosphere deterministically via `updateEnvironmentAtmosphere(env, timeTicks / 120000)` (never `Date.now()` or `requestAnimationFrame`), and clean up with `env.dispose()`.
 
 ---
 

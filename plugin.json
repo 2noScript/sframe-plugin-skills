@@ -3,7 +3,7 @@
   "id": "sframe.filmmaking",
   "name": "SFrame Filmmaking Skills",
   "description": "Full AI film studio skills: script & visual/voice casting, photo-to-chibi, chibi 3D scene builder, character bible, director cinematography, 3D chibi & Hybrid 2D/3D Shorts, auto-QA polish, reverse-video, and Remotion migration.",
-  "version": "1.1.6",
+  "version": "2.0.0",
   "kind": "skills_pack",
   "api_version": 1,
   "repository": "https://github.com/2noScript/sframe-plugin-skills",

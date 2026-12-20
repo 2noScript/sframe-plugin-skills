@@ -3,6 +3,8 @@ name: sframe-auto-qa-polish
 description: "Trigger-driven pre-render QA & polish workflow for SFrame Comps: validates syntax/fingerprint/contract (`CONTRACT`), inspects multi-timestamp snapshots and A->B->A seek determinism (`SEEK_AND_SNAPSHOT`), checks 9:16 Shorts safe-zone, caption-over-face collisions, and 16:9 Library framing (`SAFEZONE_AND_LAYOUT`), audits WAV existence, dialogue overlap, and Voice/BGM/SFX dB balance (`AUDIO_BALANCE`), and iterates fixes before approving `sframe render` (`FIX_AND_RENDER`)."
 ---
 
+When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
 # Auto-QA & Polish Workflow (`sframe-auto-qa-polish`)
 
 Use this skill after authoring or editing any SFrame Comp and **before** running a final `sframe render`. Execute each trigger in order against the machine-readable thresholds in `references/qa-checklist.json`. Do not approve `sframe render` until all blocking triggers pass.
@@ -31,7 +33,7 @@ sframe validate-comp <comp-dir> --json
 
 Also verify determinism and lifecycle hygiene in `animation.js`:
 - All animation, camera, and particle math is derived strictly from `timeTicks` or elapsed seconds (no per-frame delta accumulation).
-- `dispose()` cleans up all Three.js geometries, materials, textures, and `renderer`.
+- `dispose({ state })` cleans up all Three.js geometries, materials, textures, and `renderer`.
 - `renderer.outputColorSpace` is never assigned (read-only in SFrame's worker).
 
 ---
