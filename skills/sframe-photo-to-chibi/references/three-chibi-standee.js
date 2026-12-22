@@ -3,42 +3,53 @@ import * as THREE from "three";
 const INK = "#3b2a26";
 const CREAM = "#fdf2df";
 
-function strokeAndFill(ctx, pass, fillStyle, lineW = 8) {
+function strokeAndFill(ctx, pass, fillStyle, lineW = 8, path = null) {
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
   if (pass === "rim") {
     ctx.fillStyle = INK;
     ctx.strokeStyle = INK;
     ctx.lineWidth = 34;
-    ctx.fill();
-    ctx.stroke();
+    path ? ctx.fill(path) : ctx.fill();
+    path ? ctx.stroke(path) : ctx.stroke();
   } else if (pass === "border") {
     ctx.fillStyle = CREAM;
     ctx.strokeStyle = CREAM;
     ctx.lineWidth = 24;
-    ctx.fill();
-    ctx.stroke();
+    path ? ctx.fill(path) : ctx.fill();
+    path ? ctx.stroke(path) : ctx.stroke();
   } else {
     if (fillStyle) {
       ctx.fillStyle = fillStyle;
-      ctx.fill();
+      path ? ctx.fill(path) : ctx.fill();
     }
     ctx.strokeStyle = INK;
     ctx.lineWidth = lineW;
-    ctx.stroke();
+    path ? ctx.stroke(path) : ctx.stroke();
   }
 }
 
 /**
  * Mode A: Procedural Code Rig `THREE.CanvasTexture` mapped from photo-traits.json.
  */
-export function createPhotoChibiTexture(traits, { expr = "happy", pose = "idle" } = {}) {
+export function createPhotoChibiTexture(traits, { expr = "neutral", pose = "idle" } = {}) {
   const c = document.createElement("canvas");
   c.width = 512;
   c.height = 640;
   const ctx = c.getContext("2d");
 
-  const skin = traits.skin_hex || "#ece7f0";
+  if (!traits.skin_hex || !traits.hair_hex || !traits.face) throw new Error("Missing actor face or palette");
+  const face = traits.face;
+  for (const part of ["contour", "hairline", "nose", "brows"]) {
+    if (!face[part]?.trim()) throw new Error("Missing face." + part);
+  }
+  if (![face.eye_height, face.eye_tilt, face.lip_curve].every(Number.isFinite) || face.eye_height <= 0)
+    throw new Error("Invalid eye or lip geometry");
+  for (const anchor of [face.eyes, face.mouth]) {
+    if (!anchor || ![anchor.x, anchor.y, anchor.scale].every(Number.isFinite) || anchor.scale <= 0)
+      throw new Error("Invalid facial anchor");
+  }
+  const skin = traits.skin_hex;
   const hair = traits.hair_hex || INK;
   const shirt = traits.outfit_hex || "#dcebe4";
   const hasBun = traits.hair_style === "bun";
@@ -105,147 +116,31 @@ export function createPhotoChibiTexture(traits, { expr = "happy", pose = "idle" 
       strokeAndFill(ctx, pass, hair, 7);
     }
 
-    // Head
-    ctx.beginPath();
-    ctx.roundRect(-108, -158, 216, 206, 68);
-    strokeAndFill(ctx, pass, skin, 9);
-
-    // Hair bangs
-    ctx.beginPath();
-    ctx.moveTo(-108, -76);
-    ctx.bezierCurveTo(-112, -168, 112, -168, 108, -76);
-    ctx.quadraticCurveTo(60, -112, 0, -106);
-    ctx.quadraticCurveTo(-60, -112, -108, -76);
-    ctx.closePath();
-    strokeAndFill(ctx, pass, hair, 7);
+    strokeAndFill(ctx, pass, skin, 9, new Path2D(face.contour));
+    strokeAndFill(ctx, pass, hair, 7, new Path2D(face.hairline));
 
     if (pass !== "art") {
       ctx.restore();
       return;
     }
 
-    // Blush cheeks
-    ctx.fillStyle = expr === "blush" ? "rgba(236, 98, 118, 0.56)" : "rgba(228, 128, 132, 0.30)";
-    ctx.beginPath();
-    ctx.ellipse(-68, -24, expr === "blush" ? 22 : 17, expr === "blush" ? 11 : 9, 0, 0, Math.PI * 2);
-    ctx.ellipse(68, -24, expr === "blush" ? 22 : 17, expr === "blush" ? 11 : 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes & mouth
     ctx.strokeStyle = INK;
-    ctx.fillStyle = INK;
-    ctx.lineWidth = 7;
-    if (expr === "shock" || expr === "panic") {
-      for (const dir of [-1, 1]) {
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 23, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = INK;
-        if (expr === "panic") {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -52, 10, 0, Math.PI * 1.6);
-          ctx.stroke();
-        } else {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -52, 6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.fillStyle = "#b84545";
-      ctx.beginPath();
-      ctx.ellipse(0, 4, 17, 21, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    } else if (expr === "speakOpen" || expr === "speaking_open" || expr === "speakHalf") {
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 11, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = "#b84545";
-      ctx.beginPath();
-      ctx.ellipse(0, 1, 15, expr === "speakHalf" ? 9 : 18, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    } else if (expr === "smug" || expr === "annoyed") {
-      for (const dir of [-1, 1]) {
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(dir * 42, -48, 16, 0, Math.PI);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = INK;
-        ctx.beginPath();
-        ctx.arc(dir * 42, -44, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(dir * 20, expr === "annoyed" ? -64 : -74);
-        ctx.lineTo(dir * 60, expr === "annoyed" ? -78 : -76);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      if (expr === "smug") {
-        ctx.moveTo(-14, 0);
-        ctx.quadraticCurveTo(8, 6, 22, -8);
-      } else {
-        ctx.moveTo(-16, 6);
-        ctx.quadraticCurveTo(0, -4, 16, 6);
-      }
-      ctx.stroke();
-    } else if (expr === "sad") {
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(dir * 20, -78);
-        ctx.lineTo(dir * 60, -68);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.arc(0, 12, 16, Math.PI * 1.15, Math.PI * 1.85);
-      ctx.stroke();
-    } else if (expr === "happy" || expr === "blush") {
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -46, 17, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.arc(0, -6, 20, 0.1 * Math.PI, 0.9 * Math.PI);
-      ctx.stroke();
-    } else {
-      // neutral
-      if (expr !== "__blank__") {
-        for (const dir of [-1, 1]) {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -52, 10, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.beginPath();
-        ctx.moveTo(-14, -4);
-        ctx.lineTo(14, -4);
-        ctx.stroke();
-      }
+    ctx.lineWidth = 4;
+    ctx.stroke(new Path2D(face.nose));
+    if (expr !== "__blank__") {
+      const states = {
+        neutral: ["open_neutral", "closed"], happy: ["happy_arc", "grin"],
+        speaking_open: ["open_neutral", "open_wide"], speakOpen: ["open_neutral", "open_wide"],
+        speakHalf: ["open_neutral", "half"], shock: ["shock_wide", "round_u"],
+        panic: ["panic_wavy", "wavy_panic"], smug: ["smug_half", "grin"],
+        annoyed: ["annoyed_glare", "frown"], blush: ["happy_arc", "grin"],
+        sad: ["sad_droop", "frown"],
+      };
+      if (!Object.hasOwn(states, expr)) throw new Error("Unknown expression " + expr);
+      const [eyes, mouth] = states[expr];
+      drawEyes(ctx, traits, eyes);
+      drawMouth(ctx, traits, mouth);
     }
-
-    if (traits.glasses && expr !== "__blank__") {
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 7;
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 31, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.moveTo(-11, -52);
-      ctx.lineTo(11, -52);
-      ctx.stroke();
-    }
-
     ctx.restore();
   };
 
@@ -430,6 +325,20 @@ export function createEyeLayerTexture(traits, eyeState = "open_neutral") {
   const ctx = c.getContext("2d");
   ctx.save();
   ctx.translate(256, 358);
+  drawEyes(ctx, traits, eyeState);
+  ctx.restore();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function drawEyes(ctx, traits, eyeState) {
+  const { x, y, scale } = traits.face.eyes;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.translate(0, 52);
   ctx.strokeStyle = INK;
   ctx.fillStyle = INK;
   ctx.lineWidth = 7;
@@ -505,15 +414,16 @@ export function createEyeLayerTexture(traits, eyeState = "open_neutral") {
       ctx.stroke();
     }
   } else {
-    // open_neutral
+    if (eyeState !== "open_neutral") throw new Error("Unknown eyes " + eyeState);
+    ctx.stroke(new Path2D(traits.face.brows));
     for (const dir of [-1, 1]) {
       ctx.beginPath();
-      ctx.arc(dir * 42, -52, 11, 0, Math.PI * 2);
+      ctx.ellipse(dir * 42, -52, 11, traits.face.eye_height, dir * traits.face.eye_tilt, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
-  if (traits?.glasses) {
+  if (traits.glasses) {
     for (const dir of [-1, 1]) {
       ctx.beginPath();
       ctx.arc(dir * 42, -52, 31, 0, Math.PI * 2);
@@ -526,23 +436,32 @@ export function createEyeLayerTexture(traits, eyeState = "open_neutral") {
   }
 
   ctx.restore();
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
 }
 
 /**
  * Render a transparent 512x640 mouth layer texture for 3-layer datasets.
  * mouthState: closed | half | open_wide | round_u | grin | pout | wavy_panic | frown
  */
-export function createMouthLayerTexture(mouthState = "closed") {
+export function createMouthLayerTexture(traits, mouthState = "closed") {
   const c = document.createElement("canvas");
   c.width = 512;
   c.height = 640;
   const ctx = c.getContext("2d");
   ctx.save();
   ctx.translate(256, 358);
+  drawMouth(ctx, traits, mouthState);
+  ctx.restore();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function drawMouth(ctx, traits, mouthState) {
+  const { x, y, scale } = traits.face.mouth;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
   ctx.strokeStyle = INK;
   ctx.fillStyle = "#b84545";
   ctx.lineWidth = 7;
@@ -591,18 +510,14 @@ export function createMouthLayerTexture(mouthState = "closed") {
     ctx.arc(0, 12, 16, Math.PI * 1.15, Math.PI * 1.85);
     ctx.stroke();
   } else {
-    // closed
+    if (mouthState !== "closed") throw new Error("Unknown mouth " + mouthState);
     ctx.beginPath();
     ctx.moveTo(-14, -2);
-    ctx.lineTo(14, -2);
+    ctx.quadraticCurveTo(0, traits.face.lip_curve, 14, -2);
     ctx.stroke();
   }
 
   ctx.restore();
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
 }
 
 /**
@@ -688,7 +603,7 @@ export function createLayeredStandee(layerMaps, width = 1.25, height = 1.56) {
 
 /**
  * Mount a standee (`createThreeStandee`, `createDatasetStandee`, or `createLayeredStandee`)
- * into an `sframe-scene-builder` environment at `env.stageAnchors[anchorName]` and apply `env.lightingTint`.
+ * into a `sframe-chibi-story` environment at `env.stageAnchors[anchorName]` and apply `env.lightingTint`.
  */
 export function mountInEnvironment(standee, env, anchorName = "center") {
   const target = standee?.group || standee?.mesh;

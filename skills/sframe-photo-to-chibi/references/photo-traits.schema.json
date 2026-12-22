@@ -2,8 +2,34 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SFrame Photo-to-Chibi Traits",
   "type": "object",
-  "required": ["skin_hex", "hair_style", "hair_hex", "glasses", "outfit_type", "outfit_hex", "accessories", "signature_feature"],
+  "required": ["skin_hex", "hair_style", "hair_hex", "glasses", "outfit_type", "outfit_hex", "accessories", "signature_feature", "face"],
+  "$defs": {
+    "anchor": {
+      "type": "object",
+      "required": ["x", "y", "scale"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  },
   "properties": {
+    "face": {
+      "type": "object",
+      "required": ["contour", "hairline", "nose", "brows", "eyes", "mouth", "eye_height", "eye_tilt", "lip_curve"],
+      "properties": {
+        "contour": { "type": "string", "minLength": 1 },
+        "hairline": { "type": "string", "minLength": 1 },
+        "nose": { "type": "string", "minLength": 1 },
+        "brows": { "type": "string", "minLength": 1 },
+        "eyes": { "$ref": "#/$defs/anchor" },
+        "mouth": { "$ref": "#/$defs/anchor" },
+        "eye_height": { "type": "number", "exclusiveMinimum": 0 },
+        "eye_tilt": { "type": "number" },
+        "lip_curve": { "type": "number" }
+      }
+    },
     "skin_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
     "hair_style": { "type": "string", "enum": ["short_spiky", "bob", "bun", "flaps", "long_wavy", "curly"] },
     "hair_hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/2noScript/sframe-plugin-skills/skills/sframe-scene-builder/references/scene-spec.schema.json",
+  "$id": "https://github.com/2noScript/sframe-plugin-skills/skills/sframe-chibi-story/references/scene-spec.schema.json",
   "title": "SFrame Chibi 3D Scene Spec",
-  "description": "Configuration schema for chibi-matched 3D surrounding environments in sframe-scene-builder. Supports both named presets and arbitrary custom scenes.",
+  "description": "Configuration schema for chibi-matched 3D surrounding environments in sframe-chibi-story. Supports both named presets and arbitrary custom scenes.",
   "type": "object",
   "required": ["time_of_day", "chibi_style", "palette"],
   "additionalProperties": true,

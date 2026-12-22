@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 const INK = "#3b2a26";
 const CREAM = "#fdf2df";
-const SKIN = "#ece7f0";
+
 
 function toTexture(canvas) {
   const tex = new THREE.CanvasTexture(canvas);
@@ -37,7 +37,7 @@ function strokeAndFill(ctx, pass, fillStyle, lineW = 8) {
   }
 }
 
-function drawArm(ctx, pass, x, y, angle, shirt, handColor = SKIN) {
+function drawArm(ctx, pass, x, y, angle, shirt, handColor) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
@@ -58,13 +58,17 @@ function drawArm(ctx, pass, x, y, angle, shirt, handColor = SKIN) {
  * hair: flaps | boy | bun
  */
 export function createChibiTexture({
-  expr = "happy",
+  face,
+  expr = "neutral",
   pose = "idle",
   hair = "flaps",
   glasses = false,
   shirt = "#eae5ee",
   headband = null,
 }) {
+  if (!face?.skin || !face.hair || !["traceContour", "traceHairline", "drawFeatures"].every(key => typeof face[key] === "function")) {
+    throw new Error("Supply actor-specific skin, hair and face drawing functions");
+  }
   const w = 512;
   const h = 640;
   const c = document.createElement("canvas");
@@ -113,8 +117,8 @@ export function createChibiTexture({
       run: [0.95, -1.15],
       idle: [0.28, -0.28],
     }[pose] || [0.28, -0.28];
-    drawArm(ctx, pass, -64, 76, arms[0], shirt);
-    drawArm(ctx, pass, pose === "think" ? 56 : 64, 76, arms[1], shirt);
+    drawArm(ctx, pass, -64, 76, arms[0], shirt, face.skin);
+    drawArm(ctx, pass, pose === "think" ? 56 : 64, 76, arms[1], shirt, face.skin);
 
     ctx.beginPath();
     ctx.moveTo(-64, 52);
@@ -128,26 +132,24 @@ export function createChibiTexture({
       for (const dir of [-1, 1]) {
         ctx.beginPath();
         ctx.roundRect(dir * 102 - 22, -112, 44, 152, 16);
-        strokeAndFill(ctx, pass, INK, 7);
+        strokeAndFill(ctx, pass, face.hair, 7);
       }
     }
     if (hair === "bun") {
       ctx.beginPath();
       ctx.arc(0, -184, 42, 0, Math.PI * 2);
-      strokeAndFill(ctx, pass, INK, 7);
+      strokeAndFill(ctx, pass, face.hair, 7);
     }
 
     ctx.beginPath();
-    ctx.roundRect(-108, -158, 216, 206, 68);
-    strokeAndFill(ctx, pass, SKIN, 9);
+    face.traceContour(ctx);
+    ctx.closePath();
+    strokeAndFill(ctx, pass, face.skin, 9);
 
     ctx.beginPath();
-    ctx.moveTo(-108, -76);
-    ctx.bezierCurveTo(-112, -168, 112, -168, 108, -76);
-    ctx.quadraticCurveTo(60, -112, 0, -106);
-    ctx.quadraticCurveTo(-60, -112, -108, -76);
+    face.traceHairline(ctx);
     ctx.closePath();
-    strokeAndFill(ctx, pass, INK, 7);
+    strokeAndFill(ctx, pass, face.hair, 7);
 
     if (hair === "boy") {
       ctx.beginPath();
@@ -175,116 +177,7 @@ export function createChibiTexture({
       ctx.fill();
     }
 
-    ctx.fillStyle = expr === "blush" ? "rgba(236, 98, 118, 0.56)" : "rgba(228, 128, 132, 0.32)";
-    ctx.beginPath();
-    ctx.ellipse(-68, -24, expr === "blush" ? 22 : 18, expr === "blush" ? 11 : 9, 0, 0, Math.PI * 2);
-    ctx.ellipse(68, -24, expr === "blush" ? 22 : 18, expr === "blush" ? 11 : 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = INK;
-    ctx.fillStyle = INK;
-    ctx.lineWidth = 7;
-    ctx.lineCap = "round";
-
-    if (expr === "shock" || expr === "panic") {
-      for (const dir of [-1, 1]) {
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 24, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = INK;
-        if (expr === "panic") {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -52, 11, 0, Math.PI * 1.6);
-          ctx.stroke();
-        } else {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -52, 6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.beginPath();
-        ctx.moveTo(dir * 20, -84);
-        ctx.lineTo(dir * 60, -90);
-        ctx.stroke();
-      }
-      ctx.fillStyle = "#b84545";
-      ctx.beginPath();
-      ctx.ellipse(0, 4, 18, 22, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    } else if (expr === "speakClosed" || expr === "speakHalf" || expr === "speakOpen" || expr === "speakGrin") {
-      for (const dir of [-1, 1]) {
-        if (expr === "speakGrin") {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -46, 17, Math.PI * 1.15, Math.PI * 1.85);
-          ctx.stroke();
-        } else {
-          ctx.beginPath();
-          ctx.arc(dir * 42, -52, 11, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        const browY = expr === "speakOpen" ? -84 : -78;
-        ctx.beginPath();
-        ctx.moveTo(dir * 24, browY);
-        ctx.lineTo(dir * 58, browY - 4);
-        ctx.stroke();
-      }
-      if (expr === "speakClosed") {
-        ctx.beginPath();
-        ctx.moveTo(-14, 0);
-        ctx.lineTo(14, 0);
-        ctx.stroke();
-      } else if (expr === "speakHalf" || expr === "speakOpen") {
-        ctx.fillStyle = "#b84545";
-        ctx.beginPath();
-        ctx.ellipse(0, 1, 15, expr === "speakOpen" ? 18 : 9, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = "#944242";
-        ctx.beginPath();
-        ctx.arc(0, -4, 21, 0, Math.PI);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-    } else if (expr === "happy" || expr === "blush") {
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -46, 18, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
-      }
-      ctx.fillStyle = "#944242";
-      ctx.beginPath();
-      ctx.arc(0, -6, 22, 0, Math.PI);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    } else {
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 10, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(0, -10, 18, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-    }
-
-    if (glasses) {
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 7;
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.arc(dir * 42, -52, 31, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.moveTo(-11, -52);
-      ctx.lineTo(11, -52);
-      ctx.stroke();
-    }
+    face.drawFeatures(ctx, { expr, glasses });
     ctx.restore();
   };
 

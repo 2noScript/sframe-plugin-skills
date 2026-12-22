@@ -107,7 +107,7 @@ export function renderLayeredDatasetFromTraits(traits) {
 
   const base = exportList(DATASET_POSES, (p) => createBasePoseTexture(traits, p), "base");
   const eyes = exportList(LAYER_EYES, (e) => createEyeLayerTexture(traits, e), "eyes");
-  const mouths = exportList(LAYER_MOUTHS, (m) => createMouthLayerTexture(m), "mouths");
+  const mouths = exportList(LAYER_MOUTHS, (m) => createMouthLayerTexture(traits, m), "mouths");
 
   const stripData = (arr) => arr.map(({ dataUrl, ...meta }) => meta);
   const manifest = {

@@ -1,13 +1,8 @@
----
-name: sframe-scene-builder
-description: "Build chibi-matched 3D surrounding environments and diorama sets in Three.js (three@0.185.0) for any arbitrary scene or preset, tailored for 2D/3D chibi characters (sframe-photo-to-chibi, sframe-chibi-story, sframe-halfway-animated)."
----
+# Build a Chibi diorama
 
-When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+Resolve the system filmmaking guide via `sframe skills path sframe-filmmaking --json`. Use optional companion skills only when enabled. Adapt the bare Three.js import in the example to the same pinned remote module used by the Comp.
 
-# Chibi-Matched 3D Scene Builder (`sframe-scene-builder`)
-
-Use this skill to design and build **chibi-proportioned 3D surrounding environments and miniature diorama sets** (`three@0.185.0`) for **any arbitrary scene** (cafés, beaches, rooftops, snowy forests, shrines, sci-fi labs, classrooms, streets, etc.) tailored for 2D/3D chibi standees and puppets (`sframe-photo-to-chibi`, `sframe-chibi-story`, `sframe-halfway-animated`).
+Use this guide to design and build **chibi-proportioned 3D surrounding environments and miniature diorama sets** (`three@0.185.0`) for **any arbitrary scene** (cafés, beaches, rooftops, snowy forests, shrines, sci-fi labs, classrooms, streets, etc.) tailored for 2D/3D chibi standees and puppets (`sframe-photo-to-chibi`, `sframe-chibi-story`, `sframe-halfway-animated`).
 
 Every set enforces:
 - **Unrestricted scene composition** via `"custom"` mode or optional named presets
@@ -21,15 +16,15 @@ Every set enforces:
 
 | Trigger | Fires When | Output |
 | --- | --- | --- |
-| **1. `ANALYZE_SCENE_REF`** | User gives a text prompt or reference photo of any location | `scene-spec.json` conforming to `references/scene-spec.schema.json` |
-| **2. `BUILD_3D_SET`** | Ready to construct the 3D environment in Three.js | Modular Three.js set via `references/scene-presets.js` (`createChibiEnvironment`, modular blocks, `updateEnvironmentAtmosphere`, `dispose`) |
-| **3. `STAGE_AND_HANDOFF`** | Characters and camera are ready to be placed | `stageAnchors` (`left`, `center`, `right`, `mid_back`, `foreground`) at `y = 0` + handoff to `sframe-director-cinematography` |
+| **1. `ANALYZE_SCENE_REF`** | User gives a text prompt or reference photo of any location | `scene-spec.json` conforming to `scene-spec.schema.json` |
+| **2. `BUILD_3D_SET`** | Ready to construct the 3D environment in Three.js | Modular Three.js set via `scene-presets.js` (`createChibiEnvironment`, modular blocks, `updateEnvironmentAtmosphere`, `dispose`) |
+| **3. `STAGE_AND_HANDOFF`** | Characters and camera are ready to be placed | `stageAnchors` (`left`, `center`, `right`, `mid_back`, `foreground`) at `y = 0` + handoff to `sframe-filmmaking` |
 
 ---
 
 ### Trigger 1 — Extract Scene Spec (`ANALYZE_SCENE_REF`)
 
-From a text description or real reference photo, emit `scene-spec.json` conforming to `references/scene-spec.schema.json`:
+From a text description or real reference photo, emit `scene-spec.json` conforming to `scene-spec.schema.json`:
 - `scene_type` (optional): `"custom"` (or omit) for any arbitrary scene, or a convenience preset (`"classroom"`, `"twilight_street"`, `"village_market"`, `"river_night"`, `"cozy_room"`, `"wedding_dream"`).
 - `time_of_day`: `"morning" | "afternoon" | "golden_hour" | "twilight" | "night"`
 - `chibi_style`: `"papercraft_diorama" | "cel_street" | "storybook_village"`
@@ -45,7 +40,7 @@ From a text description or real reference photo, emit `scene-spec.json` conformi
 
 ### Trigger 2 — Build 3D Set (`BUILD_3D_SET`)
 
-Import `references/scene-presets.js` alongside `three@0.185.0` (never set `renderer.outputColorSpace` in SFrame QuickJS worker).
+Import `scene-presets.js` alongside `three@0.185.0` (never set `renderer.outputColorSpace` in SFrame QuickJS worker).
 
 #### Custom / Arbitrary Scene Example (e.g., Snowy Pine Forest or Beach Café)
 ```js
@@ -80,7 +75,7 @@ const env = createChibiEnvironment(scene, {
 ```
 
 #### Modular Procedural Building Blocks
-For bespoke compositions, `references/scene-presets.js` also exports the 5 modular building blocks directly:
+For bespoke compositions, `scene-presets.js` also exports the 5 modular building blocks directly:
 - `buildChibiGround(root, tracker, spec, palette)`
 - `buildChibiBackdrop(root, tracker, spec, palette)`
 - `buildChibiProp(root, tracker, propSpec, palette)`
@@ -104,4 +99,4 @@ In `renderFrame({ state, timeTicks, params })`, drive atmosphere deterministical
 - `on_boat`: `[0, 0.18, -2.1]`
 - `on_bed`: `[1.65, 0.46, -1.45]`
 
-Mount characters directly with `mountInEnvironment(standee, env, anchorName)` from `sframe-photo-to-chibi` (which positions the standee at `env.stageAnchors[anchorName]` and applies `env.lightingTint`), verify `castShadow = true`, and hand off the camera framing and beat sheet to `sframe-director-cinematography`.
+Mount characters directly with `mountInEnvironment(standee, env, anchorName)` from `sframe-photo-to-chibi` (which positions the standee at `env.stageAnchors[anchorName]` and applies `env.lightingTint`), verify `castShadow = true`, and hand off the camera framing and beat sheet to `sframe-filmmaking`.
