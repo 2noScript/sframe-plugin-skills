@@ -21,18 +21,6 @@ export function squashPop(seconds, beatTimes) {
 }
 
 /**
- * 8 Hz deterministic mouth-cycle index (0..3) and syllable bobbing offset.
- */
-export function speakingState(seconds, isSpeaking) {
-  if (!isSpeaking) return { mouthKey: null, bobY: 0 };
-  const idx = Math.floor(seconds * 8.0) % 4;
-  return {
-    mouthKey: `speak${idx}`,
-    bobY: Math.abs(Math.sin(seconds * 14.0)) * 0.045,
-  };
-}
-
-/**
  * Deterministic idle blink window (~0.12s every 3.2s, offset per character).
  */
 export function isBlinking(seconds, offset = 0) {
@@ -56,7 +44,8 @@ export function transitionFlash(seconds, cutTimes, halfDur = 0.07) {
  */
 export function applyPunchInCamera(camera, seconds, beatStart, fromPos, toPos, lookTarget, tiltRad = -0.12) {
   const p = easeOutBack(clamp01((seconds - beatStart) / 0.32));
-  const shake = Math.sin(seconds * 52.0) * 0.032 * Math.exp(-(seconds - beatStart) * 1.8);
+  const dt = Math.max(0, seconds - beatStart);
+  const shake = Math.sin(dt * 52) * 0.032 * Math.exp(-dt * 1.8);
   camera.position.set(
     lerp(fromPos[0], toPos[0], p) + shake,
     lerp(fromPos[1], toPos[1], p) + shake * 0.5,

@@ -1,9 +1,11 @@
 ---
 name: sframe-halfway-animated
-description: Create theme-agnostic Hybrid 2D/3D Puppet & VFX Shorts Comps in SFrame (9:16 1080×1920) using `three@0.185.0` + `gsap@3.13.0`, cel-shaded 3D sets with cast shadows, expressive 2D puppet standees, Ben-Day halftone & navy speed-line cutaways, towering energy VFX, and 1-word kinetic captions.
+description: Use specifically for flat puppet standees and vertical VFX. Create theme-agnostic Hybrid 2D/3D Puppet & VFX Shorts Comps in SFrame (9:16 1080×1920) using `three@0.185.0` + `gsap@3.13.0`, cel-shaded 3D sets with cast shadows, expressive 2D puppet standees, Ben-Day halftone & navy speed-line cutaways, towering energy VFX, and 1-word kinetic captions.
 ---
 
 When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+
+For Chibi with a rotating sculpted head, drawn features and toon shading, resolve the enabled `sframe-chibi-story` skill instead. The standees, frame ratio and caption rules below apply to this puppet Shorts format only.
 
 # Hybrid 2D/3D Puppet & VFX Shorts (`sframe-halfway-animated`)
 

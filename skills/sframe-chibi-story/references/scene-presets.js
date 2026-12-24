@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 /**
- * Default grounded stage anchors (y = 0) sized for ~1.5-1.9m chibi standees.
+ * Default grounded stage anchors (y = 0) sized for ~1.5-1.9m Chibi actors.
  */
 export const stageAnchors = Object.freeze({
   left: Object.freeze([-0.85, 0, 0.2]),

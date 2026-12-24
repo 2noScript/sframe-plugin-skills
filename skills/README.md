@@ -2,7 +2,10 @@
 
 Enable each optional guide separately in Settings → Skills.
 
-- [Chibi storytelling and 3D scene construction](sframe-chibi-story/SKILL.md)
+- [Animated history comedy with dialogue and maps](sframe-history-comedy/SKILL.md)
+- [Continuous 2.5D archival documentaries](sframe-parallax-doc/SKILL.md)
+- [Camera hook for any cast](sframe-camera-hook/SKILL.md)
+- [Hybrid animation with vector faces, toon-shaded 2.5D and 3D Chibi actors, cameras and storytelling](sframe-chibi-story/SKILL.md)
 - [Hybrid puppet and VFX shorts](sframe-halfway-animated/SKILL.md)
 - [Photo to Chibi](sframe-photo-to-chibi/SKILL.md)
 - [Reference video analysis](sframe-reverse-video/SKILL.md)

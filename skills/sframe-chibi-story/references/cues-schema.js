@@ -1,4 +1,5 @@
-export const DURATION_S = 45;
+// Illustrative rehearsal timings only. Rebuild the entire schedule from measured takes.
+
 
 // Speaker-keyed cues: [startSec, endSec, captionText, speakerId]
 export const CUES = [

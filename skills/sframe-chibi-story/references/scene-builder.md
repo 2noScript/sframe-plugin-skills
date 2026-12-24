@@ -2,11 +2,11 @@
 
 Resolve the system filmmaking guide via `sframe skills path sframe-filmmaking --json`. Use optional companion skills only when enabled. Adapt the bare Three.js import in the example to the same pinned remote module used by the Comp.
 
-Use this guide to design and build **chibi-proportioned 3D surrounding environments and miniature diorama sets** (`three@0.185.0`) for **any arbitrary scene** (cafés, beaches, rooftops, snowy forests, shrines, sci-fi labs, classrooms, streets, etc.) tailored for 2D/3D chibi standees and puppets (`sframe-photo-to-chibi`, `sframe-chibi-story`, `sframe-halfway-animated`).
+Use this guide to design and build **chibi-proportioned 3D surrounding environments and miniature diorama sets** (`three@0.185.0`) for **any arbitrary scene** (cafés, beaches, rooftops, snowy forests, shrines, sci-fi labs, classrooms, streets, etc.) tailored for volumetric 2.5D and 3D characters (`sframe-photo-to-chibi`, `sframe-chibi-story`, `sframe-halfway-animated`).
 
 Every set enforces:
 - **Unrestricted scene composition** via `"custom"` mode or optional named presets
-- **Miniature diorama scale** matched to ~`1.5–1.9m` chibi standees at `y = 0`
+- **Miniature diorama scale** matched to ~`1.5–1.9m` Chibi actors at `y = 0`
 - **Storybook matte / cel-shaded materials** (`roughness: 0.78–0.94`, `metalness: 0.0–0.08`)
 - **Rounded chunky props & modular procedural blocks**
 - **Grounded shadows** (`receiveShadow = true` ground planes; `castShadow = true` key props)
@@ -99,4 +99,4 @@ In `renderFrame({ state, timeTicks, params })`, drive atmosphere deterministical
 - `on_boat`: `[0, 0.18, -2.1]`
 - `on_bed`: `[1.65, 0.46, -1.45]`
 
-Mount characters directly with `mountInEnvironment(standee, env, anchorName)` from `sframe-photo-to-chibi` (which positions the standee at `env.stageAnchors[anchorName]` and applies `env.lightingTint`), verify `castShadow = true`, and hand off the camera framing and beat sheet to `sframe-filmmaking`.
+Use [the volumetric rig](volume.md). Set `actor.root.position.fromArray(env.stageAnchors[anchorName])` for static blocking. Add the actor through the Film model map, keep the set separate, and sample lighting, camera and motion from the same source tick.

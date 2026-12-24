@@ -1,67 +1,36 @@
 ---
 name: sframe-chibi-story
-description: Create Pro-grade 3D paper-cutout chibi storytelling Comps in SFrame (`quá Siêu` style) with expressive facial acting, 8 Hz speaking lip-sync, idle blinking, limb/stance gestures, custom Three.js sets, 4-layer 3D diorama staging, cinematic camera grammar, multi-voice VieNeu narration, and procedural `sframe sound` BGM/SFX.
+description: "Create hybrid animation with hand-drawn vector features, cel-shaded 2.5D or full 3D Chibi characters, rig previews and films in SFrame with Three.js and the Film SDK. Use for Chibi or Chipi, sculpted likeness, turnarounds, acting, layered sets and multi-voice scenes."
 ---
 
-For a film, resolve `sframe skills path sframe-film --json` and follow its face identity and Film integration guides before using any example. Match the requested face first. Rebuild actor-specific contours and features in the Comp when sample helpers cannot express them. Compare neutral face crops with the references before generating poses or datasets.
+# Chibi in depth
 
-When delivering a Comp, read the system `comp` skill via `sframe skills path comp --json`. Start with `sframe comp init` and keep its Clip API 1 HTML, pinned SDK and stylesheet. Export `SFrame.defineClip({ type: "comp", mount, renderFrame, dispose })` as the default module definition. Keep each placement’s state in the return value of `mount`. Drive `renderFrame({ state, timeTicks, params })` from source time. Run `sframe fingerprint <directory>` and `sframe validate-comp <directory> --json` before preview.
+For a character preview, demonstrate form and motion in a short editable Comp. For narrative work resolve `sframe skills path sframe-filmmaking --json` and obtain approval of the script and retention review before production. Resolve `comp` and `sframe-film` the same way. Follow the system face identity and integration contracts. Preserve the user's canvas and existing work. Templates supply art direction and required techniques only. Initialize a new film with `sframe comp init <id> --name "<title>" --duration-ms <ms> --json` without --template.
 
-# Pro 3D Paper-Cutout Chibi Storytelling (`sframe-chibi-story`)
+For a camera hook, check `sframe skills list --json`. If enabled, resolve `sframe skills path sframe-camera-hook --json` and apply its framing to the current cast.
 
-Use this skill to build lively, cinematic Vietnamese chibi storytelling Comps (9:16 `1080×1920` or 16:9 `960×540`) in a **4-layer 3D perspective diorama** populated by **crisp 2D paper-cutout chibi standee sprites**.
+## Hybrid animation is the default Chibi film look
 
-For environments, read [scene construction](references/scene-builder.md) and use its [scene schema](references/scene-spec.schema.json) and [Three.js presets](references/scene-presets.js).
+Read [Hybrid animation](references/hybrid.md) before designing the actor. Combine a sculpted rig, toon shading, drawn facial features locked to the surface and a separately lit 3D set. Apply this to any cast, aspect ratio and duration. Keep individual likeness and anatomy. Respect a specific alternate material style when requested. This look works independently of the camera hook and of vertical puppet shorts.
 
-For films use template previews only as visual and technical references. Initialize without --template and rebuild the cast, environments, performance, camera and timing from the approved story. For template `150` (`vietnamese-chibi-village-story`) and Comp package rules, resolve the system Comp skill with `sframe skills path comp --json`.
+## Choose the projection
 
-## 1. Crispness, Character & Standee Art Spec
+| Request | Projection and staging | Evidence |
+| --- | --- | --- |
+| Chibi, Chipi, 2.5D, illustrated diorama | Start with orthographic framing. Use volumetric characters, staggered scenery, articulated depth and soft contact shadows. Use a short camera arc for parallax. A straight orthographic pan alone gives no depth parallax. | A hand passes in front of the torso, the far ear disappears on a turn, and nearer props occlude the set. |
+| 3D, turnaround, orbit, character preview | Perspective camera. Model the rear and profile, including hair volume, garment thickness, elbows and shoes. Move around a target near the chest. | Show front, three-quarter, side and back, then settle on the face. |
+| 2.5D to 3D in one take | Keep the same rig. Start with a distant narrow-angle perspective lens and move closer while widening the lens to preserve framing. | No scale jump or pose reset. Distinguish near-orthographic framing from true orthographic projection. |
 
-- **Crispness & Paper Craftsmanship**: Render character standees on high-res `512×640+` `THREE.CanvasTexture` canvases with `tex.anisotropy = 4`, `tex.colorSpace = THREE.SRGBColorSpace`, subtle `paperkit-3d` paper grain, and grounded contact shadows (`castShadow = true` onto `receiveShadow = true` floors).
-- **3-Pass Sticker-Cutout Pipeline** (`rim` -> `border` -> `art` in `references/chibi-standees.js`):
-  - Outer dark rim `#3b2a26` (`lineWidth: 34`), thick cream die-cut border `#fdf2df` (`lineWidth: 24`), inner dark-brown linework `#3b2a26` (`lineWidth: 7–9`).
-- **Proportions & Palette** — Exaggerate head size while preserving each actor’s jaw, cheeks, eyes, brows, nose, mouth, hairline and complexion. Share the paper finish and outline. The standee helper illustrates rendering passes only.
-- Pass a required actor-specific `face` to `createChibiTexture`. Supply `skin` and `hair` colors, `traceContour(ctx)`, `traceHairline(ctx)` and `drawFeatures(ctx, { expr, glasses })`. Trace closed outlines in local coordinates around (0, −55), with chin near y=48. Render eyes, brows, nose, mouth, marks and glasses from that actor’s neutral landmarks. Implement the expression states below relative to those landmarks. Keep the same contour for all three passes. Test each actor without props. Never reuse the example geometry across unrelated leads.
-- **9 Core Facial Expressions**: `neutral`, `happy`, `shock`, `panic`, `smug`, `annoyed`, `scheming`, `blush`, `worried`.
-- **Speaking Lip-Sync (8 Hz), Idle Blinking & Listener Gaze**:
-  - Prefer timed syllables from the selected take. Only for an explicitly approximate rehearsal, the active `speaker` cycles `speakClosed` -> `speakHalf` -> `speakOpen` -> `speakGrin` at `Math.floor(s * 8.0) % 4` with brow lifts and syllable bobbing (`speakingState()` in `references/camera-and-acting.js`).
-  - Idle listeners run a deterministic 2.5–4s blink cycle (`isBlinking(s, seed)`) and slight head-turn/gaze toward the speaker so no character ever looks frozen.
-- **7 Limb & Stance Poses + Held Props**:
-  - `idle`, `point` (gesturing while speaking), `handsUp` (shock/panic), `hips` (smug/annoyed), `think` (hand on chin), `wave` (greeting/closing), `run` (kicked-up feet when bouncing/rolling).
-  - Attach carried props (chalk, lantern, letter) to hand-relative offsets so they move and tilt in the same coordinate frame.
-- **Pop-Out Emotion Icons & Spring Pops**:
-  - `256×256` icons (`exclaim` `!?`, `sweat`, `stress`, `sparkle`) + `squashPop(s, beatTimes)` overshoot on every beat/expression swap, forward Z-lean when speaking, and backward recoil on `shock`/`panic`.
+Keep actors solid in both modes. Never use a camera-facing portrait, full-body texture, PNG pose sequence or CSS skew as a character. Reserve flat layers for typography, distant scenery or an explicit separate sticker request.
 
-## 2. Pro 4-Layer 3D Set Dressing & Atmosphere
+## Build the performance
 
-- **Renderer & Imports**: `three@0.185.0` + `paperkit-3d` with pinned HTTPS CDN URLs and SHA-256 SRI in `index.html`. Enable `PCFSoftShadowMap`. Do **not** assign `renderer.outputColorSpace` (read-only in SFrame's worker).
-- **4-Layer Depth Stack**:
-  1. **Foreground**: Framing silhouettes / desk edges near the lens for depth parallax.
-  2. **Midground Hero**: Chibi standees + 3D interactive props (desks, wedding bed, boat, lanterns) casting soft shadows.
-  3. **Architectural Midground/Background**: Wood plank floor with perspective seams, yellow-cream + mint-teal `#5da89b` dado walls, chalkboard, windows with diagonal translucent sunlight cones.
-  4. **Far Horizon**: Sky gradient + `paperkit-3d` folded `makeCard` hills/mountains/village rooftops.
-- **Atmosphere Particles**: Compute dust motes in sunbeams, floating petals/sparkles, or diagonal rain streaks purely from `timeTicks` + seeded hashes (never accumulate per-frame deltas).
+1. Record the character's identifying silhouette, jaw taper, cheek position, eye spacing, nose projection, hairline and asymmetries. Compare neutral front and profile views before animating. Mark unseen details as interpretations. Chibi exaggerates head size while preserving the individual. Reject faces that differ only by clothing, hair or color.
+2. Use [the actor and camera module](references/chibi-actor.js) and [rig guide](references/volume.md) for a procedural human, or supply a compatible fully modeled rig. Author a different sculpt and dress callback per actor. Separate appearance, hierarchy and timed behavior.
+3. Build [the environment](references/scene-builder.md) with [scene presets](references/scene-presets.js) or a custom set. Compose foreground, action, middle distance and background. Anchor feet on the floor. Use a broad key, soft sky fill, edge light and contact shading. Avoid floating limbs and noisy highlights.
+4. Give a gesture anticipation, weight transfer, contact and recovery. Lead a turn with gaze, then head, chest and hips. Delay hair and fabric. Use [camera and acting helpers](references/camera-and-acting.js) selectively. Drive every pose from source ticks and reset all animated properties on seek.
+5. For speech use the enabled system dubbing skill. Measure each selected take before locking shots. Align jaw, lips, gaze, pauses and listener reactions with the performance. Use the measured end including pauses and overlaps for the Comp unless explicitly constrained. After retakes revise dependent cuts and captions. Run --timing and --delivery for finished films. For optional music and effects use the system sound skill and [recipe examples](references/sound-recipes/).
 
-## 3. Cinematic Chibi Camera Grammar & Story Pacing
+## Verify
 
-- **Story-Beat Pacing Template**: `Hook (0–3s)` -> `Setup` -> `Inciting Twist` -> `Comedic / Dream Climax` -> `Warm Closing`.
-- **Camera Moves** (deterministic from `timeTicks` in `references/camera-and-acting.js`):
-  - **High-angle wide establishing** (`y ≈ 4.5`) panning down over 3D rows.
-  - **Rule-of-thirds & Over-the-Shoulder (OTS)** dialogue framing between speaker and listener.
-  - **Whip-pan / snap-zoom punch-in** (`easeOutBack`) to face closeup on punchlines.
-  - **Dutch tilts** (`±5°–9°`) on comedic/tense beats + **shock micro-shake** (`Math.sin(s * 52) * 0.032 * Math.exp(-dt * 1.8)`).
-  - **Scene transition stingers**: Crisp `0.10–0.15s` card-wipe or flash stinger between major acts.
-- **Cleanup**: Dispose all geometries, materials, textures, and `renderer` in `dispose({ state })`.
-
-## 4. Multi-Voice Narration & Procedural Audio (`sframe audio` + `sframe sound`)
-
-1. **Multi-Voice Dialogue**: Create/list profiles (`sframe audio profiles`), synthesize each line separately (`sframe audio synthesize --profile-id <id> --language vi ...`), and use the system dubbing skill to measure takes and reconcile intentional overlaps before wiring `<audio>` cues in `index.html` with speaker-keyed `CUES` (`references/cues-schema.js`) + `phu-de.srt`.
-2. **Procedural BGM & SFX (`sframe sound`)**: Author JSON recipes (`references/sound-recipes/`), validate with `sframe sound validate <recipe.json> --json`, and render stereo 48kHz WAVs with `sframe sound render <recipe.json> --output audio/<name>.wav --json`. Adjust ducking after listening to the assembled dialogue. Run the filmmaking skill’s --timing and --delivery checks for a finished film.
-
-## 5. Comp Validation
-
-```sh
-node --check animation.js
-sframe fingerprint <package-dir>
-sframe validate-comp <package-dir> --json
-```
+Use the Comp import map with pinned remote Three.js and Film SDK including integrity. Keep Clip API 1, one data-film-surface and an active Film renderer. Run fingerprint, validate-comp and the Film check. Inspect the actual rendered pixels at the beginning, profile, gesture peak and return. Seek A → B → A and compare A. Verify the visible actor is selectable and a point outside misses. Check hand contacts, far-side occlusion, silhouette and framing in both preview and worker. Report any untested path. Share a requested preview via `sframe comp live <id> --json` with its complete local URL. Export only on request.

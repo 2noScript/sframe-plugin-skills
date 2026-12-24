@@ -1,6 +1,6 @@
 ---
 name: sframe-photo-to-chibi
-description: "Convert a real photo into a Three.js + HTML/CSS/JS-ready chibi character or full Expression × Pose RGBA PNG dataset (`EXPORT_DATASET`) for SFrame Comps."
+description: "Extract likeness for a volumetric 2.5D or 3D Chibi character or explicitly requested Expression × Pose RGBA PNG dataset (`EXPORT_DATASET`) for SFrame Comps."
 ---
 
 For a film, resolve `sframe skills path sframe-film --json` and follow its face identity and Film integration guides before using any example. Match the requested face first. Rebuild actor-specific contours and features in the Comp when sample helpers cannot express them. Compare neutral face crops with the references before generating poses or datasets.
@@ -9,14 +9,18 @@ When delivering a Comp, read the system `comp` skill via `sframe skills path com
 
 # Photo to Three.js Chibi Character & Dataset (`sframe-photo-to-chibi`)
 
-Use this skill when the user provides a portrait or reference photo and wants to turn that person into an animatable 3D paper-cutout chibi character or a complete **Expression × Pose PNG dataset** (`dataset.json` + RGBA stickers) for `sframe-chibi-story` or `sframe-halfway-animated`.
+For a Chibi film or character preview, capture facial landmarks, profile, depth, silhouette, wardrobe and hair volume. Mark unseen angles as inferred. Resolve the enabled `sframe-chibi-story` skill and follow its hybrid animation and volume guides. Supply actor-specific sections and a dress callback, then compare front and profile. Do not project the portrait onto a plane. If that skill is disabled, use the system Film contract and a custom volumetric model.
+
+## Optional flat asset exports
+
+Use the following stages only for an explicit sticker, PNG dataset or hybrid puppet request. The following pixel coordinates describe flat exports only.
 
 ## AI Trigger Levels (Stages 1 → 4)
 
 | Trigger | Fires When | Output |
 | --- | --- | --- |
 | **1. `ANALYZE_PHOTO`** | User supplies a photo/image | `photo-traits.json` (`face`, `skin_hex`, `hair_style`, `hair_hex`, `glasses`, `outfit_type`, `outfit_hex`, `accessories`, `signature_feature`) |
-| **2A. `EXPORT_CODE_RIG`** | Procedural 2D/3D rig requested (zero external image assets) | `createPhotoChibiTexture(traits, opts)` -> `createThreeStandee()` (`PlaneGeometry` + `castShadow = true`) |
+| **2A. `EXPORT_CODE_RIG`** | Flat procedural sticker requested (zero external image assets) | `createPhotoChibiTexture(traits, opts)` -> `createThreeStandee()` (`PlaneGeometry` + `castShadow = true`) |
 | **2B. `EXPORT_PNG_SPRITE`** | Single AI-illustrated PNG sprite requested (`image-generator`) | Transparent RGBA PNG via `references/cutout_sticker.py` + `createPngStandeeWithOverlay()` |
 | **2C. `EXPORT_DATASET`** | Full combined `9 × 7` expression × pose dataset | Programmatic `63` RGBA PNGs + `dataset.json` + `createDatasetStandee()` |
 | **2D. `EXPORT_LAYERED_DATASET`** | Universal 3-layer chibi dataset (`base/` + `eyes/` + `mouths/`) | `7` base + `9` eyes + `8` mouths RGBA PNGs + `dataset.json` + `createLayeredStandee()` |
@@ -73,6 +77,6 @@ For maximum combinatorial flexibility (independent pose, blink, and lip-sync wit
 
 ### Trigger 3 — Handoff (`HANDOFF`)
 
-Emit the locked `character-bible.json` entry (resolve `sframe skills path sframe-film --json` and follow its `references/character-bible.md`) and Three.js standee setup snippet (with `dispose({ state })`) for `sframe-chibi-story`, or `sframe-halfway-animated`:
+Emit the locked `character-bible.json` entry (resolve `sframe skills path sframe-film --json` and follow its `references/character-bible.md`) and Three.js standee setup snippet (with `dispose({ state })`) for `sframe-halfway-animated`:
 - Every standee (`createThreeStandee`, `createDatasetStandee`, `createLayeredStandee`) exposes `setMoodTint(hex)` to match ambient lighting across day, twilight, night, rain, and warm indoor sets.
 - Use `mountInEnvironment(standee, env, anchorName = "center")` from `references/three-chibi-standee.js` to position the standee at `env.stageAnchors[anchorName]` and apply `env.lightingTint` in one call.
