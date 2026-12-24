@@ -1,11 +1,23 @@
 ---
-name: sframe-history-comedy
-description: "Create original SFrame 2D animated history explainers with consistent facial likeness and body proportions, deadpan narration, character dialogue, visual jokes and animated maps. Use for lịch sử hài hước, hoạt hình lịch sử 2D, bản đồ diễn biến, or OverSimplified-style requests. Choose parallax documentary for solemn archival storytelling."
+name: sframe-history
+description: "Plan and create SFrame animated history explainers about ancient civilizations, everyday life, archaeology, historical reconstructions and comedy. Use for tìm hiểu cổ đại, khám phá nền văn minh, một ngày thời xưa, giải mã di tích, tái dựng lịch sử, lịch sử hài hước and OverSimplified-style requests."
 ---
 
-# Direct an animated history comedy
+# Direct an animated history film
 
-Tell a chain of causes through small human decisions. The narrator knows the outcome. The characters only know what has happened so far. Use the gap between those perspectives to create humor.
+## Choose the question and mode
+
+Honor an explicit mode. Otherwise choose by the viewer’s question and state the choice briefly in the outline. For a broad ancient-world request use exploration. A period alone tells you nothing about tone. Keep a serious brief serious. For an archival parallax treatment consult the enabled sframe-parallax-doc guide.
+
+| Mode | Viewer intent | Direction |
+| --- | --- | --- |
+| exploration | Khám phá, tìm hiểu, how a civilization worked | [Follow one object across places](references/exploration.md) |
+| daily-life | Một ngày, nhập vai, what someone experienced | [Follow one person through a task](references/daily-life.md) |
+| mystery | Bí ẩn, khảo cổ, what the evidence can establish | [Compare explanations](references/mystery.md) |
+| reconstruction | Tái dựng, phục dựng, how a place or mechanism might have looked or worked | [Build from surviving traces](references/reconstruction.md) |
+| comedy | Hài lịch sử, deadpan dialogue, visual jokes | [Stage a mistaken prediction](references/staging.md) |
+
+Read the linked guide for the chosen mode. For mixed requests keep one main question. For example, a day in a potter’s life told with dry humor follows daily-life with comedy timing. Continue established tone when editing an existing film.
 
 ## Choose the deliverable
 
@@ -15,11 +27,10 @@ Run `sframe skills list --json` and resolve enabled guides via `sframe skills pa
 
 ## Write the episode
 
-1. Start with a concrete contradiction the audience can see. Let a person make a confident prediction. Show the one detail they missed. Give the historical question before the title.
-2. Make a ledger of dates, geography, evidence and uncertainty. Connect each claim to a reliable source and separate documented speech, paraphrase and invented dialogue. Mark reenactments and reconstructed lines for viewers. Never present an invented quote as testimony.
-3. For each beat record the cause, visible choice, consequence, speaker, key word, listener reaction and next question. If deleting a joke changes the factual explanation, restate the fact clearly. Target mistaken expectations or logistics. Give casualties and persecution space without comic punctuation.
-4. Switch scale when the question changes. Use a map for where and why, a two-shot for a disagreement, a detail for evidence and a wide shot for consequences. Close by revisiting the first object with a changed meaning.
-5. Present the opening, full spoken lines, planned visual reveals and review of weak stretches. Keep a silent alternative for any unnecessary line. See [worked beat and direction](references/staging.md).
+1. Use the [historical evidence guide](references/evidence.md) before committing to dates, geography, social roles, dialogue or designs. For a research-only request give a sourced answer and stop there.
+2. Open on something the viewer can see. Ask the historical question before the title. Each beat should change what the viewer can infer. Record the visible action, evidence ID, spoken cue, camera reveal and question that carries into the next shot.
+3. Use a map for location, a two-shot for disagreement, a close-up for evidence and a wide shot for consequences. Return to the opening object and answer the question at the level of certainty the evidence permits.
+4. In the screenplay review flag unsupported details, repetition, unexplained jumps and any reveal that arrives before its cue. Include the full spoken lines and planned visual reveals. Wait for approval of the current revision before production.
 
 ## Establish character identity before animation
 
@@ -35,7 +46,7 @@ Compare the cast without hair, color, uniforms or props, then check the actual s
 | --- | --- |
 | Character | Draw original flat SVG silhouettes with clear lines. Use the approved facial structure and silhouette for every angle. Keep clothing and accessories independently replaceable. Avoid copied channel designs, branding and catchphrases. |
 | Acting | Use Film SDK Appearance, Rig and Behavior. Bind independently selectable eyes, brows, mouth, head, hands and prop to the actual visible artwork. Pose the listener as deliberately as the speaker. |
-| Environment | Set one period landmark and a foreground object that carries the joke. Use restrained backgrounds. Optional AI-painted settings must match the flat perspective and be labeled as illustrations. |
+| Environment | Set one period landmark and a foreground object that helps answer the question. Use restrained backgrounds. Optional AI-painted settings must match the flat perspective and be labeled as illustrations. |
 | Geography | Separate base terrain, dated political areas, labels, units, movement and annotations. Identify schematic maps. Never infer an exact route from two endpoints. |
 | Camera | Hold a readable wide shot during setup. Cut on the glance or action. Reveal new information on the word that changes the meaning. Reserve a quick push for a reaction. Drop repeating wipes, automatic zooms and permanent title panels. |
 | Audio | Assign distinct saved SFrame profiles to narrator and speaking roles. Preserve voice identity across scenes. Let the narrator yield to dialogue. Schedule the response from the measured line ending. |

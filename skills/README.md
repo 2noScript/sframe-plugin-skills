@@ -2,7 +2,7 @@
 
 Enable each optional guide separately in Settings → Skills.
 
-- [Animated history comedy with dialogue and maps](sframe-history-comedy/SKILL.md)
+- [Animated history — exploration, daily life, mystery, reconstruction and comedy](sframe-history/SKILL.md)
 - [Continuous 2.5D archival documentaries](sframe-parallax-doc/SKILL.md)
 - [Camera hook for any cast](sframe-camera-hook/SKILL.md)
 - [Hybrid animation with vector faces, toon-shaded 2.5D and 3D Chibi actors, cameras and storytelling](sframe-chibi-story/SKILL.md)

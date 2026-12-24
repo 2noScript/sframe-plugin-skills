@@ -21,3 +21,7 @@ Ví dụ hư cấu để thử nhịp diễn. Hai người giao hàng và cây c
 ## Khi thay bằng sự kiện thật
 
 Ghi nguồn cho tình trạng cầu, vị trí bến và tuyến đi trước khi vẽ. Nếu chỉ biết hai địa danh, thể hiện hai điểm và ghi rõ phần chưa xác định. Không bê chi tiết hư cấu của ví dụ vào phim tài liệu. Khi tình huống liên quan đến thiệt hại thật, chuyển từ nhịp hài sang lời kể trực tiếp.
+
+## Nhịp hài
+
+Để người kể biết kết quả và nhân vật chỉ biết điều họ vừa chứng kiến. Cho khán giả thấy chi tiết nhân vật bỏ sót. Đặt tiếng cười vào dự tính sai hoặc trở ngại hậu cần. Khi bỏ câu đùa, lời giải thích lịch sử vẫn phải đủ nghĩa. Dành khoảng lặng cho thương vong và đàn áp.

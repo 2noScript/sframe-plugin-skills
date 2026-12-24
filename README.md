@@ -17,8 +17,20 @@ Codex's own plugin installation is separate from SFrame's Plugin Manager.
 Package locally from the SFrame workspace:
 
 ```sh
-cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-3.1.0.zip
+cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-4.0.0.zip
 ```
+
+## History in 4.0.0
+
+The optional guide `sframe-history-comedy` is now [sframe-history](skills/sframe-history/SKILL.md). This changes the lookup name. Enable the new guide in Settings → Skills and update saved prompts. Use `sframe skills path sframe-history --pack sframe.filmmaking --json` to check availability. Existing Comps keep their artwork and timing.
+
+| Mode | Example request |
+| --- | --- |
+| exploration | Dùng sframe-history khám phá Ai Cập cổ đại qua hành trình của một ổ bánh. Chọn và giải thích mốc thời gian. |
+| daily-life | Theo chân một người thợ gốm trong một ngày ở La Mã cổ đại. |
+| mystery | Dấu vết nào giúp nhà khảo cổ đoán công dụng của một mảnh gốm? |
+| reconstruction | Tái dựng một ngôi nhà cổ từ mặt bằng khai quật. Tô riêng phần giả định. |
+| comedy | Dùng sframe-history chế độ comedy viết phim hài về việc tiếp tế qua sông. |
 
 ## Documentary style
 
@@ -44,5 +56,3 @@ For new animated films, use templates as style and technique references. Build o
 
 - [Chibi stories](skills/sframe-chibi-story/SKILL.md) in 3.0.0 required a per-actor face with contour, hairline and feature drawing functions in `createChibiTexture`.
 - [Photo to Chibi](skills/sframe-photo-to-chibi/SKILL.md) now requires face geometry in photo traits. Update mouth layer calls to `createMouthLayerTexture(traits, mouthState)`. Rebuild related layers together and compare neutral and speaking frames with the reference.
-
-[Animated history comedy](skills/sframe-history-comedy/SKILL.md) pairs flat original characters, visual jokes and animated maps. Try “Dùng sframe-history-comedy viết kịch bản 90 giây giải thích vì sao đường tiếp tế quan trọng. Dừng để tôi duyệt.”
