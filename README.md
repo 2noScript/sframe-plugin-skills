@@ -1,6 +1,6 @@
 # SFrame Filmmaking Skills
 
-Version 4.1.1 adds [Kỳ](skills/sframe-su-dem-nguoc/SKILL.md), the recurring Canvas 2D host for Sử Đếm Ngược. Enable this guide separately in Settings → Skills.
+Version 4.1.2 removes the channel-specific guide for Kỳ. Keep recurring actors in characters/<id>/ at the project root and reference them from AGENTS.md. Copy their runtime assets into each Comp at authoring time. Existing self-contained Comps remain playable. Before updating, move any production scripts that depend on the old plugin path to the project.
 
 This release targets [SFrame Clip API 1](https://github.com/2noScript/sframe-sdk/releases/tag/v0.1.0-dev.0). Use a matching SFrame build. Each clip uses a complete HTML document, style.css and an animation.js module with a default SFrame.defineClip export. Run `sframe validate-clip <directory> --json` before testing the rendered result.
 
@@ -19,7 +19,7 @@ Codex's own plugin installation is separate from SFrame's Plugin Manager.
 Package locally from the SFrame workspace:
 
 ```sh
-cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-4.1.1.zip
+cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-4.1.2.zip
 ```
 
 ## History in 4.0.0
