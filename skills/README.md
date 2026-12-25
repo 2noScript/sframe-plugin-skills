@@ -2,6 +2,7 @@
 
 Enable each optional guide separately in Settings → Skills.
 
+- [Kỳ · Sử Đếm Ngược](sframe-su-dem-nguoc/SKILL.md)
 - [Animated history — exploration, daily life, mystery, reconstruction and comedy](sframe-history/SKILL.md)
 - [Continuous 2.5D archival documentaries](sframe-parallax-doc/SKILL.md)
 - [Camera hook for any cast](sframe-camera-hook/SKILL.md)

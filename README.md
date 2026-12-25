@@ -1,9 +1,11 @@
 # SFrame Filmmaking Skills
 
+Version 4.1.1 adds [Kỳ](skills/sframe-su-dem-nguoc/SKILL.md), the recurring Canvas 2D host for Sử Đếm Ngược. Enable this guide separately in Settings → Skills.
+
 This release targets [SFrame Clip API 1](https://github.com/2noScript/sframe-sdk/releases/tag/v0.1.0-dev.0). Use a matching SFrame build. Each clip uses a complete HTML document, style.css and an animation.js module with a default SFrame.defineClip export. Run `sframe validate-clip <directory> --json` before testing the rendered result.
 
 This repository is an independently versioned third-party `skills_pack` plugin.
-The [eight optional guides](skills/README.md) cover style and specialist workflows. Script planning, casting, cinematography and quality checks now live in system skill `sframe-filmmaking`. Character and set continuity live in `sframe-film`. Use a system pack containing those guides.
+The [optional guides](skills/README.md) cover style and specialist workflows. Script planning, casting, cinematography and quality checks now live in system skill `sframe-filmmaking`. Character and set continuity live in `sframe-film`. Use a system pack containing those guides.
 SFrame's Settings → Plugins accepts this repository URL. Downloading a release
 installs it in the user plugin store. Select the release and enable each skill
 you want to use, then run
@@ -17,7 +19,7 @@ Codex's own plugin installation is separate from SFrame's Plugin Manager.
 Package locally from the SFrame workspace:
 
 ```sh
-cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-4.0.0.zip
+cargo run --locked -p sframe-plugins --bin sframe-pack-plugin -- plugins/sframe-plugin-skills /tmp/sframe.filmmaking-4.1.1.zip
 ```
 
 ## History in 4.0.0

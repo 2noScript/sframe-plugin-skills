@@ -1,0 +1,19 @@
+{
+  "series_title": "Sử Đếm Ngược",
+  "style_mode": "canvas_2d",
+  "characters": [{
+    "id": "ky", "name": "Kỳ",
+    "proportions": "Bán thân, mặt rộng 247 đơn vị, vai rộng 336, gốc tọa độ giữa mặt",
+    "face_identity": {
+      "source": "Thiết kế gốc của Sử Đếm Ngược",
+      "contour": "Gò má cao, hàm vát, cằm nhỏ",
+      "eyes_brows": "Mắt hạnh nhân, mày đậm lệch góc khi tò mò",
+      "nose_mouth": "Sống mũi gãy nét, khóe miệng nhếch nhẹ",
+      "details": "Tóc đen vuốt lệch, viền xanh, khăn đỏ gấp nếp"
+    },
+    "outline": {"ink_hex":"#130f1b","ink_px":6,"cutout_rim_hex":"#53c4c3"},
+    "palette": {"skin":"#f9ac63","hair":"#130f1b","coat":"#13505d","scarf":"#ed3920","gold":"#ffb331"},
+    "expressions":["blink","speak","look"], "poses":["address","inspect","point"], "held_props":["lens"]
+  }],
+  "sets":[{"id":"archive","name":"Bàn hồ sơ","palette":{"night":"#08192b","gold":"#ffb331"},"landmarks":["Chứng cứ phía trái","Kỳ phía phải","Phụ đề dưới cùng"]}]
+}
