@@ -1,7 +1,7 @@
 import {test} from "node:test"
 import assert from "node:assert/strict"
 import {Vector3,Raycaster} from "three"
-import {createChibiActor,createChibiCamera} from "../skills/sframe-chibi-story/references/chibi-actor.js"
+import {createChibiActor,createChibiCamera} from "../plugins/sframe-chibi-story/references/chibi-actor.js"
 
 const spec={
   id:"test",

@@ -14,7 +14,7 @@ segment='[a-z0-9]([a-z0-9-]*[a-z0-9])?'
 [[ "$id" =~ ^$segment(\.$segment)+$ ]]
 [[ "$(jq -er '.kind' plugin.json)" == skills_pack ]]
 [[ "$(jq -er '.repository' plugin.json)" == "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" ]]
-jq -e '.manifest_version == 1 and .api_version == 1 and (has("clips") | not) and (has("catalog") | not)' plugin.json >/dev/null
+jq -e '.manifest_version == 2 and .api_version == 1 and (.items | type == "array" and length > 0) and (.requires | type == "array")' plugin.json >/dev/null
 
 if [[ "$GITHUB_REF_TYPE" == tag ]]; then
   [[ "$GITHUB_REF_NAME" == "$tag" ]]
@@ -29,16 +29,14 @@ elif [[ "$BEFORE_SHA" != 0000000000000000000000000000000000000000 ]]; then
   fi
 fi
 
-test -s skills/README.md
-for guide in skills/*/; do
-  test -s "${guide}SKILL.md"
-done
-test -s skills/sframe-chibi-story/references/scene-builder.md
-test -s skills/sframe-chibi-story/references/scene-presets.js
-test -s skills/sframe-chibi-story/references/scene-spec.schema.json
-git ls-tree -r "$GITHUB_SHA" -- plugin.json LICENSE skills | awk '$1 !~ /^100(644|755)$/ {exit 1}'
+entries=$(jq -er '.items[] | select(.kind == "skill") | .entry' plugin.json)
+while IFS= read -r guide; do
+  [[ "$guide" =~ ^plugins/[a-z0-9]+(-[a-z0-9]+)*/SKILL\.md$ ]]
+  test -s "$guide"
+done <<< "$entries"
+git ls-tree -r "$GITHUB_SHA" -- plugin.json LICENSE plugins | awk '$1 !~ /^100(644|755)$/ {exit 1}'
 asset="$RUNNER_TEMP/$id-$version.zip"
-git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json LICENSE skills
+git archive --format=zip --output="$asset" "$GITHUB_SHA" -- plugin.json LICENSE plugins
 unzip -tq "$asset"
 
 if git show-ref --verify --quiet "$tag_ref"; then

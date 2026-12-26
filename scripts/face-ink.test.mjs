@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Shape,Group,Vector3} from 'three'
-import {createFaceInk} from '../skills/sframe-chibi-story/references/face-ink.js'
+import {createFaceInk} from '../plugins/sframe-chibi-story/references/face-ink.js'
 
 const shape=new Shape()
 shape.moveTo(0,0)

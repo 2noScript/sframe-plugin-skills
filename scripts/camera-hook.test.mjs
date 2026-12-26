@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fitFrame,sampleReveal} from '../skills/sframe-camera-hook/references/framing.js'
+import {fitFrame,sampleReveal} from '../plugins/sframe-camera-hook/references/framing.js'
 
 const bounds={left:-3,right:5,bottom:1,top:3}
 for(const aspect of [9/16,16/9,1]){

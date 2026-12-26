@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import {compileLine, sampleMove, placePlate, samplePass} from "../skills/sframe-parallax-doc/references/parallax.js"
+import {compileLine, sampleMove, placePlate, samplePass} from "../plugins/sframe-parallax-doc/references/parallax.js"
 
 test("Foreground travels farther and samples are seek independent", () => {
   const move = {start:0,end:100,from:{x:0,y:0,zoom:1},to:{x:1,y:0,zoom:4}}
