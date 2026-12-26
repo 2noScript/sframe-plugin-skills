@@ -3,10 +3,10 @@
   "id": "sframe.filmmaking",
   "name": "SFrame Filmmaking Skills",
   "description": "Top N countdowns, wildlife and marine documentaries, 2.5D manhua motion comics for wuxia, xianxia and xuanhuan, social psychology and everyday behavior explainers, animated history with exploration, daily life, archaeology, reconstruction and comedy, continuous parallax documentaries, camera hooks for any cast, hybrid Chibi animation with vector expressions and toon-shaded 3D actors on 3D sets, hybrid puppet animation, photo-to-Chibi, reference video analysis and Remotion migration.",
-  "version": "4.1.3",
+  "version": "1.0.0",
   "kind": "skills_pack",
   "api_version": 1,
-  "repository": "https://github.com/2noScript/sframe-plugin-skills",
+  "repository": "https://github.com/Script-Frame/sframe-plugin-skills",
   "license": "LicenseRef-SFrame",
   "author": {
     "name": "2noScript",
@@ -16,62 +16,74 @@
   "requires": [],
   "items": [
     {
-      "id": "sframe-camera-hook",
+      "id": "268",
+      "name": "sframe-camera-hook",
       "kind": "skill",
       "entry": "plugins/sframe-camera-hook/SKILL.md"
     },
     {
-      "id": "sframe-chibi-story",
+      "id": "269",
+      "name": "sframe-chibi-story",
       "kind": "skill",
       "entry": "plugins/sframe-chibi-story/SKILL.md"
     },
     {
-      "id": "sframe-countdown",
+      "id": "270",
+      "name": "sframe-countdown",
       "kind": "skill",
       "entry": "plugins/sframe-countdown/SKILL.md"
     },
     {
-      "id": "sframe-halfway-animated",
+      "id": "271",
+      "name": "sframe-halfway-animated",
       "kind": "skill",
       "entry": "plugins/sframe-halfway-animated/SKILL.md"
     },
     {
-      "id": "sframe-history",
+      "id": "272",
+      "name": "sframe-history",
       "kind": "skill",
       "entry": "plugins/sframe-history/SKILL.md"
     },
     {
-      "id": "sframe-manhua",
+      "id": "273",
+      "name": "sframe-manhua",
       "kind": "skill",
       "entry": "plugins/sframe-manhua/SKILL.md"
     },
     {
-      "id": "sframe-parallax-doc",
+      "id": "274",
+      "name": "sframe-parallax-doc",
       "kind": "skill",
       "entry": "plugins/sframe-parallax-doc/SKILL.md"
     },
     {
-      "id": "sframe-photo-to-chibi",
+      "id": "275",
+      "name": "sframe-photo-to-chibi",
       "kind": "skill",
       "entry": "plugins/sframe-photo-to-chibi/SKILL.md"
     },
     {
-      "id": "sframe-psychology",
+      "id": "276",
+      "name": "sframe-psychology",
       "kind": "skill",
       "entry": "plugins/sframe-psychology/SKILL.md"
     },
     {
-      "id": "sframe-remotion-migration",
+      "id": "277",
+      "name": "sframe-remotion-migration",
       "kind": "skill",
       "entry": "plugins/sframe-remotion-migration/SKILL.md"
     },
     {
-      "id": "sframe-reverse-video",
+      "id": "278",
+      "name": "sframe-reverse-video",
       "kind": "skill",
       "entry": "plugins/sframe-reverse-video/SKILL.md"
     },
     {
-      "id": "sframe-wildlife",
+      "id": "279",
+      "name": "sframe-wildlife",
       "kind": "skill",
       "entry": "plugins/sframe-wildlife/SKILL.md"
     }
