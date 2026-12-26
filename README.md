@@ -4,7 +4,11 @@ Optional filmmaking skills for animation, documentaries and storytelling in SFra
 
 ## Install
 
-In **Settings → Plugins**, add [this repository](https://github.com/Script-Frame/sframe-plugin-skills) and select **Download**.
+```text
+https://github.com/Script-Frame/sframe-plugin-skills
+```
+
+Paste this URL into **Settings → Plugins → Add plugin**, then select **Download**.
 
 ## Usage
 
